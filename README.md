@@ -54,7 +54,7 @@ Both scripts use only the Python standard library. A plain browser-like `User-Ag
 
 ## CORS status
 
-Both Workers endpoints now answer `OPTIONS` with **HTTP 204** and send `Access-Control-Allow-Origin: *` (Korea Tools v0.8.0, Global Format Tools v0.1.6), so browsers can call them directly from `https://tlschs10038.github.io` and the console runs in **Live** mode. The snapshot still records the CORS probe; if an endpoint ever drops the headers, the console falls back to **Snapshot mode** with the exact network error and a copyable `cURL` — no site change is needed.
+Both Workers endpoints now answer `OPTIONS` with **HTTP 204** and send `Access-Control-Allow-Origin: *` (Korea Tools v0.8.1, Global Format Tools v0.1.7), so browsers can call them directly from `https://tlschs10038.github.io` and the console runs in **Live** mode. The snapshot still records the CORS probe; if an endpoint ever drops the headers, the console falls back to **Snapshot mode** with the exact network error and a copyable `cURL` — no site change is needed.
 
 ## Tests
 

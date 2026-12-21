@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21T22:07:01+09:00",
- "generated_at_label": "2026-12-21 22:07 KST",
+ "generated_at": "2026-12-22T04:29:31+09:00",
+ "generated_at_label": "2026-12-22 04:29 KST",
  "protocol_version": "2025-06-18",
  "capture_method": "Live JSON-RPC POST (initialize, tools/list) captured by scripts/build_snapshot.py",
  "servers": [
@@ -10,10 +10,10 @@
    "endpoint": "https://korea-tools.tlschs10038.workers.dev/mcp",
    "repo": "https://github.com/tlschs10038/korea-tools",
    "homepage": "https://tlschs10038.github.io/calc/",
-   "version": "0.8.0",
+   "version": "0.8.1",
    "server_info": {
     "name": "korea-tools",
-    "version": "0.8.0",
+    "version": "0.8.1",
     "title": "Korea Tools"
    },
    "protocol_version": "2025-06-18",
@@ -72,6 +72,10 @@
         "minimum": 1,
         "maximum": 50,
         "default": 20
+       },
+       "compact": {
+        "type": "boolean",
+        "description": "true면 title/deadline/url만 반환 def false"
        }
       },
       "additionalProperties": false
@@ -87,7 +91,7 @@
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Korean monthly take-home pay after deductions (월급 실수령액). Premium-only breakdown: korea_social_insurance. Ex: {monthly_gross_krw:4000000}",
+     "description": "Korean monthly take-home pay after deductions (월급 실수령액). Premium-only breakdown: korea_social_insurance. Graduate stipends: korea_grad_pay. Ex: {monthly_gross_krw:4000000}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -128,7 +132,7 @@
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Korean annual income tax: year-end settlement (연말정산) or comprehensive (종합소득세). Ex: {mode:\"year_end\",annual_gross_krw:60000000}",
+     "description": "Korean annual income tax: year_end (연말정산) or comprehensive (종합소득세), no special credits. For card/rent/child credits & refund use korea_year_end_settlement. Ex: {mode:\"year_end\",annual_gross_krw:60000000}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -190,7 +194,7 @@
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Match profile/age/interests to Korean grant/contest candidates (프로필 맞춤 지원금 후보 매칭; keyword matching, not an eligibility decision). Ex: {profile:\"대학원생\",age:26,interests:[\"AI\"]}",
+     "description": "Match profile/age/interests to Korean grant/contest candidates (프로필 맞춤 지원금 후보 매칭; keyword matching, not an eligibility decision). interests: array of keywords; comma-separated strings are also split. Ex: {profile:\"대학원생\",age:26,interests:[\"AI\"]}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -324,7 +328,7 @@
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Korean public/substitute holidays (공휴일·대체공휴일) 2026-2027, or business-day count. Ex: {year:2027}",
+     "description": "Korean public/substitute holidays (공휴일·대체공휴일) 2026-2027, or inclusive business-day count (both dates counted; for D-day/age use korea_date_calc). Ex: {year:2027}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -998,7 +1002,7 @@
        },
        "residence_years": {
         "type": "number",
-        "description": "거주기간 년 def0",
+        "description": "거주기간 년 def0 (취득 시 조정대상지역이면 1세대1주택 비과세에 2년 이상 필요)",
         "minimum": 0,
         "maximum": 100,
         "default": 0
@@ -1017,7 +1021,7 @@
        },
        "regulated_area_at_acquisition": {
         "type": "boolean",
-        "description": "취득 시 조정대상지역 def false",
+        "description": "취득 시 조정대상지역 def false (거주<2년이면 결과 warnings의 가정 확인)",
         "default": false
        }
       },
@@ -1084,7 +1088,7 @@
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Detailed simplified Korean year-end settlement with card/pension/rent/child credits (연말정산 간이 상세·환급). Ex: {annual_gross_krw:60000000,dependents:3,children_9plus:1,credit_card_krw:20000000,pension_savings_krw:6000000,prepaid_tax_krw:4000000}",
+     "description": "Detailed simplified Korean year-end settlement with card/pension/rent/child credits (연말정산 간이 상세·환급). Simple tax only: korea_income_tax. Ex: {annual_gross_krw:60000000,dependents:3,children_9plus:1,credit_card_krw:20000000,pension_savings_krw:6000000,prepaid_tax_krw:4000000}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -1103,7 +1107,7 @@
        },
        "children_9plus": {
         "type": "integer",
-        "description": "9세 이상 자녀 수 def0",
+        "description": "9세 이상 자녀 수 def0 (dependents에 포함, 최대 dependents-1; 초과 시 경고와 함께 절삭)",
         "minimum": 0,
         "maximum": 10,
         "default": 0
@@ -1152,7 +1156,7 @@
        },
        "rent_months": {
         "type": "integer",
-        "description": "월세 납부 개월 def0",
+        "description": "월세 납부 개월 def0 (monthly_rent_krw 입력 시 필요)",
         "minimum": 0,
         "maximum": 12
        },
@@ -1265,7 +1269,7 @@
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Simplified Korean graduate student pay: work/other/exempt scholarship, withholding, May settlement, EITC estimate (대학원생 인건비·연구비 간이). Ex: {monthly_other_krw:1600000,monthly_exempt_scholarship_krw:800000}",
+     "description": "Simplified Korean graduate student pay: work/other/exempt scholarship, withholding, May settlement, EITC estimate (대학원생 인건비·연구비 간이). Employees: korea_net_salary. Ex: {monthly_other_krw:1600000,monthly_exempt_scholarship_krw:800000}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -1418,7 +1422,7 @@
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Korean age, D-day and business-day calculator: 만 나이, D-day and date difference, and business days using 2026-2027 Korean public holidays (incl. election day). Ex: {mode:\"man_age\",birth_date:\"1995-05-15\"}",
+     "description": "Korean age, D-day and business-day calculator: 만 나이, D-day and date difference, and business days using 2026-2027 Korean public holidays (incl. election day; end_date mode includes both dates). Ex: {mode:\"man_age\",birth_date:\"1995-05-15\"}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -1981,10 +1985,10 @@
    "endpoint": "https://global-format-tools.tlschs10038.workers.dev/mcp",
    "repo": null,
    "homepage": "https://tlschs10038.github.io/tools/",
-   "version": "0.1.6",
+   "version": "0.1.7",
    "server_info": {
     "name": "global-format-tools",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "title": "Global Format Tools"
    },
    "protocol_version": "2025-06-18",
@@ -2030,7 +2034,7 @@
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Validate international phone number E.164 shape and recognize calling code only; does not verify assignment or reachability. Input is not stored and response is masked. Ex: {phone:\"+15550100123\"} (fictional example number)",
+     "description": "Convert national numbers to E.164 first (drop the leading 0, prepend +country code). Validate international phone number E.164 shape and recognize calling code only; does not verify assignment or reachability. Input is not stored and response is masked. Ex: {phone:\"+15550100123\"} (fictional example number)",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -2126,7 +2130,8 @@
          "lei",
          "gtin",
          "isbn"
-        ]
+        ],
+        "description": "isin=12자리, lei=20자리, gtin=8/12/13/14자리, isbn=10/13자리"
        },
        "value": {
         "type": "string",
@@ -2176,19 +2181,19 @@
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Count weekdays between dates or add business days, excluding weekends only (public holidays NOT included). Ex: {start_date:\"2026-12-21\",end_date:\"2026-12-31\"}",
+     "description": "Count weekdays between dates or add business days, excluding weekends only (public holidays NOT included; both dates included). For Korean public holidays use Korea Tools korea_holidays. Ex: {start_date:\"2026-12-21\",end_date:\"2026-12-31\"}",
      "inputSchema": {
       "type": "object",
       "properties": {
        "start_date": {
         "type": "string",
         "maxLength": 10,
-        "description": "YYYY-MM-DD"
+        "description": "YYYY-MM-DD (inclusive)"
        },
        "end_date": {
         "type": "string",
         "maxLength": 10,
-        "description": "YYYY-MM-DD"
+        "description": "YYYY-MM-DD (inclusive)"
        },
        "add_days": {
         "type": "integer",

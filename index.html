@@ -292,16 +292,16 @@
     <!-- CATALOG:START -->
 <div class="catalog-grid">
   <article class="catalog-card">
-    <h3>Korea Tools <span class="version-tag">v0.8.0</span> <span class="version-tag">26 tools</span></h3>
+    <h3>Korea Tools <span class="version-tag">v0.8.1</span> <span class="version-tag">26 tools</span></h3>
     <p class="cat-meta">https://korea-tools.tlschs10038.workers.dev/mcp</p>
     <ul class="catalog-list">
       <li><code>korea_deadlines</code><span><strong>Korea Contest &amp; Grant Deadlines</strong> — List Korean contest/grant/scholarship deadlines (공모전·지원금 마감 목록), filtered by keyword/category/within_days.</span></li>
       <li><code>korea_net_salary</code><span><strong>Korea Net Salary Calculator</strong> — Korean monthly take-home pay after deductions (월급 실수령액).</span></li>
-      <li><code>korea_income_tax</code><span><strong>Korea Income Tax Calculator</strong> — Korean annual income tax: year-end settlement (연말정산) or comprehensive (종합소득세).</span></li>
-      <li><code>korea_benefit_match</code><span><strong>Korea Benefit &amp; Grant Matcher</strong> — Match profile/age/interests to Korean grant/contest candidates (프로필 맞춤 지원금 후보 매칭; keyword matching, not an eligibility decision).</span></li>
+      <li><code>korea_income_tax</code><span><strong>Korea Income Tax Calculator</strong> — Korean annual income tax: year_end (연말정산) or comprehensive (종합소득세), no special credits.</span></li>
+      <li><code>korea_benefit_match</code><span><strong>Korea Benefit &amp; Grant Matcher</strong> — Match profile/age/interests to Korean grant/contest candidates (프로필 맞춤 지원금 후보 매칭; keyword matching, not an eligibility decision). interests: array of keywords; comma-separated strings are also split.</span></li>
       <li><code>korea_car_tax</code><span><strong>Korea Car Tax Calculator</strong> — Korean annual car tax (자동차세, 연납 공제 포함; EV flat rate).</span></li>
       <li><code>korea_deadline_digest</code><span><strong>Korea Deadline Digest (This Week / This Month)</strong> — Korean deadlines grouped by urgency for a briefing (이번 주·이번 달 마감 브리핑·요약).</span></li>
-      <li><code>korea_holidays</code><span><strong>Korea Public Holidays &amp; Business Days</strong> — Korean public/substitute holidays (공휴일·대체공휴일) 2026-2027, or business-day count.</span></li>
+      <li><code>korea_holidays</code><span><strong>Korea Public Holidays &amp; Business Days</strong> — Korean public/substitute holidays (공휴일·대체공휴일) 2026-2027, or inclusive business-day count (both dates counted; for D-day/age use korea_date_calc).</span></li>
       <li><code>korea_vat</code><span><strong>Korea VAT Calculator</strong> — Korean VAT 10% (부가가치세·부가세) from supply amount or reverse from total.</span></li>
       <li><code>korea_property_tax</code><span><strong>Korea Property Tax Calculator (2026)</strong> — Yearly Korean housing property tax (재산세) from official price (공시가격).</span></li>
       <li><code>korea_acquisition_tax</code><span><strong>Korea Housing Acquisition Tax Calculator</strong> — One-time Korean home purchase tax (취득세·주택 구입 세금).</span></li>
@@ -320,20 +320,20 @@
       <li><code>korea_lease_safety</code><span><strong>Korea Jeonse Lease Safety Check (Simplified)</strong> — Simplified jeonse safety ratios and HUG numeric criteria incl. official-price 126% rule for non-apartments (전세 보증금 위험·안전진단 간이, not a guarantee).</span></li>
       <li><code>korea_grad_pay</code><span><strong>Korea Graduate Student Pay Calculator (Simplified)</strong> — Simplified Korean graduate student pay: work/other/exempt scholarship, withholding, May settlement, EITC estimate (대학원생 인건비·연구비 간이).</span></li>
       <li><code>korea_gift_tax</code><span><strong>Korea Gift Tax Calculator</strong> — Korean gift tax estimate (증여세) from gift amount and relationship: deductions, 10-year aggregation, marriage/childbirth deduction, generation-skipping surcharge, filing credit.</span></li>
-      <li><code>korea_date_calc</code><span><strong>Korea Age, D-Day &amp; Business Day Calculator</strong> — Korean age, D-day and business-day calculator: 만 나이, D-day and date difference, and business days using 2026-2027 Korean public holidays (incl. election day).</span></li>
+      <li><code>korea_date_calc</code><span><strong>Korea Age, D-Day &amp; Business Day Calculator</strong> — Korean age, D-day and business-day calculator: 만 나이, D-day and date difference, and business days using 2026-2027 Korean public holidays (incl. election day; end_date mode includes both dates).</span></li>
     </ul>
   </article>
   <article class="catalog-card">
-    <h3>Global Format Tools <span class="version-tag">v0.1.6</span> <span class="version-tag">7 tools</span></h3>
+    <h3>Global Format Tools <span class="version-tag">v0.1.7</span> <span class="version-tag">7 tools</span></h3>
     <p class="cat-meta">https://global-format-tools.tlschs10038.workers.dev/mcp</p>
     <ul class="catalog-list">
       <li><code>iban_format_validate</code><span><strong>IBAN Format Validator</strong> — Validate IBAN format, country length and mod-97 checksum only; does not verify account existence or ownership.</span></li>
-      <li><code>phone_format_validate</code><span><strong>Phone E.164 Format Validator</strong> — Validate international phone number E.164 shape and recognize calling code only; does not verify assignment or reachability.</span></li>
+      <li><code>phone_format_validate</code><span><strong>Phone E.164 Format Validator</strong> — Convert national numbers to E.164 first (drop the leading 0, prepend +country code).</span></li>
       <li><code>postal_format_validate</code><span><strong>Postal Code Format Validator</strong> — Validate postal code pattern for supported countries only; does not verify an address exists.</span></li>
       <li><code>email_format_validate</code><span><strong>Email Format Validator</strong> — Validate email address syntax only; does not verify mailbox/domain existence or deliverability.</span></li>
       <li><code>identifier_checksum_validate</code><span><strong>Identifier Checksum Validator</strong> — Validate format/checksum for ISIN, LEI, GTIN (8/12/13/14) or ISBN (10/13) only; does not verify issuance or registration.</span></li>
       <li><code>country_facts</code><span><strong>Country Facts Lookup</strong> — Basic static facts for supported countries: ISO codes, currency and calling code.</span></li>
-      <li><code>business_days</code><span><strong>Business Days Calculator</strong> — Count weekdays between dates or add business days, excluding weekends only (public holidays NOT included).</span></li>
+      <li><code>business_days</code><span><strong>Business Days Calculator</strong> — Count weekdays between dates or add business days, excluding weekends only (public holidays NOT included; both dates included).</span></li>
     </ul>
   </article>
 </div>
