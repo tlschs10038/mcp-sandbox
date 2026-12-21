@@ -62,6 +62,7 @@ At snapshot time (2026-12-21 21:30 KST) both Workers endpoints answered `OPTIONS
 python3 tests/validate_snapshot.py                     # snapshot schema + live tools/call for every preset
 python3 tests/browser_qa.py http://localhost:8080/    # Playwright QA against a local server
 python3 tests/browser_qa.py https://tlschs10038.github.io/mcp-sandbox/   # Playwright QA against GitHub Pages
+python3 tests/live_mode_sim.py                        # exercises Live mode via a temporary same-origin CORS proxy
 ```
 
 Browser QA runs at 1280×900 (desktop) and 390×844 (mobile): console errors, page errors, failed requests, horizontal overflow, touch targets smaller than 32 px, a real Run click (honest CORS block), and the client config tabs. Screenshots are written to `tests/shots/`.
