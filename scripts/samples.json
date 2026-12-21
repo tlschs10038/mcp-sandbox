@@ -1,0 +1,554 @@
+{
+  "korea-tools": {
+    "korea_deadlines": [
+      {
+        "label": "Closing within 14 days",
+        "arguments": {
+          "within_days": 14
+        }
+      },
+      {
+        "label": "AI credits, next 30 days",
+        "arguments": {
+          "category": "ai-credits",
+          "within_days": 30
+        }
+      },
+      {
+        "label": "Grants, 5 results",
+        "arguments": {
+          "category": "grants",
+          "within_days": 60,
+          "limit": 5
+        }
+      }
+    ],
+    "korea_net_salary": [
+      {
+        "label": "₩4,000,000 / month",
+        "arguments": {
+          "monthly_gross_krw": 4000000
+        }
+      },
+      {
+        "label": "₩5,000,000 · 2 dependents · meal allowance",
+        "arguments": {
+          "monthly_gross_krw": 5000000,
+          "dependents": 2,
+          "tax_free_meal_krw": 200000
+        }
+      }
+    ],
+    "korea_income_tax": [
+      {
+        "label": "Year-end settlement · ₩60,000,000 salary",
+        "arguments": {
+          "mode": "year_end",
+          "annual_gross_krw": 60000000
+        }
+      },
+      {
+        "label": "Comprehensive · ₩30,000,000 tax base",
+        "arguments": {
+          "mode": "comprehensive",
+          "taxable_income_krw": 30000000,
+          "tax_credit_krw": 1000000,
+          "prepaid_tax_krw": 2000000
+        }
+      }
+    ],
+    "korea_benefit_match": [
+      {
+        "label": "Graduate student · 26 · AI",
+        "arguments": {
+          "profile": "대학원생",
+          "age": 26,
+          "interests": [
+            "AI"
+          ]
+        }
+      },
+      {
+        "label": "Youth founder · 29 · AI, startup",
+        "arguments": {
+          "profile": "창업자",
+          "age": 29,
+          "interests": [
+            "AI",
+            "창업"
+          ],
+          "within_days": 30
+        }
+      }
+    ],
+    "korea_car_tax": [
+      {
+        "label": "1,598 cc · first registered 2020",
+        "arguments": {
+          "displacement_cc": 1598,
+          "first_registered_year": 2020
+        }
+      },
+      {
+        "label": "Electric vehicle",
+        "arguments": {
+          "vehicle_type": "ev"
+        }
+      }
+    ],
+    "korea_deadline_digest": [
+      {
+        "label": "Next 30 days",
+        "arguments": {
+          "days": 30
+        }
+      },
+      {
+        "label": "Next 7 days · keyword AI",
+        "arguments": {
+          "days": 7,
+          "keyword": "AI",
+          "limit_per_bucket": 3
+        }
+      }
+    ],
+    "korea_holidays": [
+      {
+        "label": "2027 public holidays",
+        "arguments": {
+          "year": 2027
+        }
+      },
+      {
+        "label": "Business days · 2026-12-21 → 2026-12-31",
+        "arguments": {
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-31"
+        }
+      }
+    ],
+    "korea_vat": [
+      {
+        "label": "₩1,100,000 total → reverse",
+        "arguments": {
+          "amount_krw": 1100000,
+          "amount_type": "total"
+        }
+      },
+      {
+        "label": "₩1,000,000 supply → add VAT",
+        "arguments": {
+          "amount_krw": 1000000,
+          "amount_type": "supply"
+        }
+      }
+    ],
+    "korea_property_tax": [
+      {
+        "label": "₩500,000,000 official price · single home",
+        "arguments": {
+          "official_price_krw": 500000000,
+          "single_home": true
+        }
+      },
+      {
+        "label": "₩900,000,000 · not single home",
+        "arguments": {
+          "official_price_krw": 900000000,
+          "single_home": false
+        }
+      }
+    ],
+    "korea_acquisition_tax": [
+      {
+        "label": "₩600,000,000 first home",
+        "arguments": {
+          "acquisition_price_krw": 600000000,
+          "homes_after": 1
+        }
+      },
+      {
+        "label": "₩900,000,000 · 2nd home · regulated · 85㎡+",
+        "arguments": {
+          "acquisition_price_krw": 900000000,
+          "homes_after": 2,
+          "regulated_area": true,
+          "area_over_85_sqm": true
+        }
+      }
+    ],
+    "korea_unemployment": [
+      {
+        "label": "₩3,000,000 wage · age 30 · 2 years insured",
+        "arguments": {
+          "monthly_wage_krw": 3000000,
+          "age": 30,
+          "insured_years": 2
+        }
+      },
+      {
+        "label": "₩4,000,000 wage · age 55 · 5 years insured",
+        "arguments": {
+          "monthly_wage_krw": 4000000,
+          "age": 55,
+          "insured_years": 5
+        }
+      }
+    ],
+    "korea_minimum_wage": [
+      {
+        "label": "2027 · 40-hour week",
+        "arguments": {
+          "year": 2027,
+          "weekly_hours": 40
+        }
+      },
+      {
+        "label": "2026 · 20-hour week",
+        "arguments": {
+          "year": 2026,
+          "weekly_hours": 20
+        }
+      }
+    ],
+    "korea_severance": [
+      {
+        "label": "2019-03-02 → 2026-12-31 · ₩3,500,000",
+        "arguments": {
+          "start_date": "2019-03-02",
+          "end_date": "2026-12-31",
+          "monthly_salary_krw": 3500000
+        }
+      },
+      {
+        "label": "2023-01-01 → 2026-12-31 · plus annual bonus",
+        "arguments": {
+          "start_date": "2023-01-01",
+          "end_date": "2026-12-31",
+          "monthly_salary_krw": 4000000,
+          "annual_bonus_krw": 3000000
+        }
+      }
+    ],
+    "korea_annual_leave": [
+      {
+        "label": "5 years · ₩3,000,000 wage · 5 unused days",
+        "arguments": {
+          "service_years": 5,
+          "monthly_ordinary_wage_krw": 3000000,
+          "unused_days": 5
+        }
+      },
+      {
+        "label": "First year · 8 full months",
+        "arguments": {
+          "service_years": 0,
+          "full_attendance_months": 8
+        }
+      }
+    ],
+    "korea_loan": [
+      {
+        "label": "₩100,000,000 · 4.5% · 30 years · equal payment",
+        "arguments": {
+          "principal_krw": 100000000,
+          "annual_rate_percent": 4.5,
+          "months": 360
+        }
+      },
+      {
+        "label": "₩300,000,000 · 3.8% · 20 years · equal principal",
+        "arguments": {
+          "principal_krw": 300000000,
+          "annual_rate_percent": 3.8,
+          "months": 240,
+          "repayment_type": "principal"
+        }
+      }
+    ],
+    "korea_savings": [
+      {
+        "label": "Installment · ₩500,000/mo · 12 months · 3.5%",
+        "arguments": {
+          "product": "installment",
+          "amount_krw": 500000,
+          "months": 12,
+          "annual_rate_percent": 3.5
+        }
+      },
+      {
+        "label": "Deposit · ₩10,000,000 · 24 months · 3.2% · compound",
+        "arguments": {
+          "product": "deposit",
+          "amount_krw": 10000000,
+          "months": 24,
+          "annual_rate_percent": 3.2,
+          "compound": true
+        }
+      }
+    ],
+    "korea_rent_conversion": [
+      {
+        "label": "₩300,000,000 jeonse → keep ₩50,000,000",
+        "arguments": {
+          "deposit_krw": 300000000,
+          "keep_deposit_krw": 50000000
+        }
+      },
+      {
+        "label": "₩300,000,000 jeonse → ₩700,000 monthly",
+        "arguments": {
+          "deposit_krw": 300000000,
+          "monthly_rent_krw": 700000
+        }
+      }
+    ],
+    "korea_brokerage": [
+      {
+        "label": "Lease · ₩10,000,000 deposit · ₩500,000 rent",
+        "arguments": {
+          "kind": "lease",
+          "deposit_krw": 10000000,
+          "monthly_rent_krw": 500000
+        }
+      },
+      {
+        "label": "Sale · ₩800,000,000",
+        "arguments": {
+          "kind": "sale",
+          "price_krw": 800000000
+        }
+      }
+    ],
+    "korea_marriage_tax_credit": [
+      {
+        "label": "Reported 2026 · both have tax",
+        "arguments": {
+          "marriage_report_year": 2026,
+          "self_determined_tax_krw": 2000000,
+          "spouse_determined_tax_krw": 1000000
+        }
+      },
+      {
+        "label": "Reported 2025 · one earner",
+        "arguments": {
+          "marriage_report_year": 2025,
+          "self_determined_tax_krw": 1500000,
+          "spouse_determined_tax_krw": 0
+        }
+      }
+    ],
+    "korea_capital_gains_tax": [
+      {
+        "label": "₩900,000,000 sale · ₩600,000,000 cost · 5 years",
+        "arguments": {
+          "sale_price_krw": 900000000,
+          "acquisition_price_krw": 600000000,
+          "holding_years": 5,
+          "residence_years": 5
+        }
+      },
+      {
+        "label": "2 homes · regulated area",
+        "arguments": {
+          "sale_price_krw": 1200000000,
+          "acquisition_price_krw": 800000000,
+          "holding_years": 3,
+          "houses": 2,
+          "regulated_area_at_sale": true,
+          "regulated_area_at_acquisition": true
+        }
+      }
+    ],
+    "korea_social_insurance": [
+      {
+        "label": "₩3,000,000 / month · 2026",
+        "arguments": {
+          "monthly_pay_krw": 3000000,
+          "year": 2026
+        }
+      },
+      {
+        "label": "₩5,000,000 / month · 2027 · 1,000+ staff",
+        "arguments": {
+          "monthly_pay_krw": 5000000,
+          "year": 2027,
+          "employer_size": "over_1000"
+        }
+      }
+    ],
+    "korea_year_end_settlement": [
+      {
+        "label": "₩60,000,000 · 3 dependents · cards & pension",
+        "arguments": {
+          "annual_gross_krw": 60000000,
+          "dependents": 3,
+          "children_9plus": 1,
+          "credit_card_krw": 20000000,
+          "pension_savings_krw": 6000000,
+          "prepaid_tax_krw": 3000000
+        }
+      },
+      {
+        "label": "₩45,000,000 · rent & transit",
+        "arguments": {
+          "annual_gross_krw": 45000000,
+          "monthly_rent_krw": 700000,
+          "rent_months": 12,
+          "public_transit_krw": 1200000,
+          "prepaid_tax_krw": 1500000
+        }
+      }
+    ],
+    "korea_lease_safety": [
+      {
+        "label": "₩300,000,000 deposit · ₩400,000,000 market",
+        "arguments": {
+          "deposit_krw": 300000000,
+          "market_price_krw": 400000000,
+          "senior_claim_krw": 50000000
+        }
+      },
+      {
+        "label": "Non-apartment · official price 126% rule",
+        "arguments": {
+          "deposit_krw": 250000000,
+          "market_price_krw": 300000000,
+          "official_price_krw": 180000000,
+          "housing_type": "non_apartment"
+        }
+      }
+    ],
+    "korea_grad_pay": [
+      {
+        "label": "₩1,600,000 other income + ₩800,000 scholarship",
+        "arguments": {
+          "monthly_other_krw": 1600000,
+          "monthly_exempt_scholarship_krw": 800000
+        }
+      },
+      {
+        "label": "₩1,200,000 work + ₩1,000,000 other",
+        "arguments": {
+          "monthly_work_krw": 1200000,
+          "monthly_other_krw": 1000000,
+          "employment_insurance": true,
+          "household": "single"
+        }
+      }
+    ]
+  },
+  "global-format-tools": {
+    "iban_format_validate": [
+      {
+        "label": "Valid · DE IBAN",
+        "arguments": {
+          "iban": "DE89370400440532013000"
+        }
+      },
+      {
+        "label": "Bad checksum",
+        "arguments": {
+          "iban": "DE00370400440532013000"
+        }
+      }
+    ],
+    "phone_format_validate": [
+      {
+        "label": "Fictional US number",
+        "arguments": {
+          "phone": "+15550100123"
+        }
+      },
+      {
+        "label": "Fictional Korean mobile shape",
+        "arguments": {
+          "phone": "+821000000000"
+        }
+      }
+    ],
+    "postal_format_validate": [
+      {
+        "label": "US · 94105",
+        "arguments": {
+          "country_code": "US",
+          "postal_code": "94105"
+        }
+      },
+      {
+        "label": "KR · 04524",
+        "arguments": {
+          "country_code": "KR",
+          "postal_code": "04524"
+        }
+      }
+    ],
+    "email_format_validate": [
+      {
+        "label": "Valid syntax",
+        "arguments": {
+          "email": "name@example.com"
+        }
+      },
+      {
+        "label": "Invalid syntax",
+        "arguments": {
+          "email": "name@example"
+        }
+      }
+    ],
+    "identifier_checksum_validate": [
+      {
+        "label": "ISIN · US0378331005",
+        "arguments": {
+          "kind": "isin",
+          "value": "US0378331005"
+        }
+      },
+      {
+        "label": "ISBN-13 · 9780131103627",
+        "arguments": {
+          "kind": "isbn",
+          "value": "9780131103627"
+        }
+      },
+      {
+        "label": "GTIN-13 · 4006381333931",
+        "arguments": {
+          "kind": "gtin",
+          "value": "4006381333931"
+        }
+      }
+    ],
+    "country_facts": [
+      {
+        "label": "South Korea · KR",
+        "arguments": {
+          "country_code": "KR"
+        }
+      },
+      {
+        "label": "Germany · DE",
+        "arguments": {
+          "country_code": "DE"
+        }
+      }
+    ],
+    "business_days": [
+      {
+        "label": "2026-12-21 → 2026-12-31",
+        "arguments": {
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-31"
+        }
+      },
+      {
+        "label": "Add 10 business days from 2026-12-21",
+        "arguments": {
+          "start_date": "2026-12-21",
+          "add_days": 10
+        }
+      }
+    ]
+  }
+}

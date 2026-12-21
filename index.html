@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MCP Sandbox — Korea Tools &amp; Global Format Tools testbed</title>
+<meta name="description" content="Browser testbed for two free remote MCP servers: inspect 31 tool schemas, build JSON-RPC arguments, and copy cURL, Python, or Claude Code, Cursor, VS Code and Claude Desktop configs. No auth, no key.">
+<meta name="theme-color" content="#f6f6f3">
+<link rel="canonical" href="https://tlschs10038.github.io/mcp-sandbox/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MCP Sandbox">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="MCP Sandbox — inspect and test free MCP servers in the browser">
+<meta property="og:description" content="Live JSON Schema for 31 MCP tools across Korea Tools and Global Format Tools, with copyable cURL, Python and client configs. Never fakes a result.">
+<meta property="og:url" content="https://tlschs10038.github.io/mcp-sandbox/">
+<meta property="og:image" content="https://tlschs10038.github.io/mcp-sandbox/assets/img/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MCP Sandbox — a dark terminal card showing tool schemas and a tools/call request for two free MCP servers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP Sandbox — inspect and test free MCP servers in the browser">
+<meta name="twitter:description" content="Inspect 31 MCP tool schemas, build arguments, and copy cURL, Python or Claude/Cursor/VS Code configs. No auth, no key.">
+<meta name="twitter:image" content="https://tlschs10038.github.io/mcp-sandbox/assets/img/og-cover.png">
+<meta name="twitter:image:alt" content="MCP Sandbox — tool schema inspector and call builder">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://tlschs10038.github.io/mcp-sandbox/#app",
+      "name": "MCP Sandbox",
+      "url": "https://tlschs10038.github.io/mcp-sandbox/",
+      "description": "Browser testbed for two free remote MCP servers (Korea Tools, 24 tools; Global Format Tools, 7 tools): schema inspector, JSON-RPC argument builder, response viewer and copyable cURL, Python and MCP client configurations.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Live JSON Schema inspector for 31 MCP tools",
+        "Schema-driven tools/call request builder with sample presets",
+        "JSON-RPC response viewer with latency, byte size, receipt and source_page summary",
+        "Copy-ready cURL, Python, Claude Code, Cursor, VS Code and Claude Desktop snippets",
+        "Honest fallback when browser CORS blocks a live call"
+      ],
+      "softwareRequirements": "Modern browser with fetch and ES2019 support"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://tlschs10038.github.io/mcp-sandbox/#source",
+      "name": "mcp-sandbox",
+      "url": "https://tlschs10038.github.io/mcp-sandbox/",
+      "codeRepository": "https://github.com/tlschs10038/mcp-sandbox",
+      "programmingLanguage": ["HTML", "CSS", "JavaScript"],
+      "runtimePlatform": "Web browser",
+      "isPartOf": { "@id": "https://tlschs10038.github.io/mcp-sandbox/#app" },
+      "about": [
+        { "@type": "SoftwareApplication", "name": "Korea Tools MCP server", "url": "https://korea-tools.tlschs10038.workers.dev/mcp", "applicationCategory": "DeveloperApplication" },
+        { "@type": "SoftwareApplication", "name": "Global Format Tools MCP server", "url": "https://global-format-tools.tlschs10038.workers.dev/mcp", "applicationCategory": "DeveloperApplication" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="MCP Sandbox home">
+      <svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="#15181d"/>
+        <path d="M7 8.5l4 4.5-4 4.5M13.5 17.5H19" fill="none" stroke="#9fe0c0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">MCP <span>Sandbox</span></span>
+    </a>
+    <nav class="topbar-nav" aria-label="Page sections">
+      <span class="mode-pill" id="mode-pill" data-mode="snapshot" title="Browser connection state">
+        <span class="mode-dot" aria-hidden="true"></span>
+        <span id="mode-pill-text">Snapshot mode</span>
+      </span>
+      <a href="#connect">Client setup</a>
+      <a href="#limits">Limits</a>
+      <a href="#catalog">Tool catalog</a>
+      <a href="https://github.com/tlschs10038/mcp-sandbox" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="notice" role="note">
+  <div class="notice-inner">
+    <span><strong>Free · no auth · no API key</strong></span>
+    <span>Rate limits apply</span>
+    <span>Inputs are not stored by either server (counters record tool names only)</span>
+    <span>Results are simplified estimates, not legal, tax or financial advice</span>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Remote MCP · Streamable HTTP · JSON-RPC 2.0</p>
+      <h1 id="page-title">MCP Sandbox</h1>
+      <p class="lead">A working console for two free remote MCP servers. Read each tool's live JSON Schema, build arguments field by field or in raw JSON, and copy a ready-to-run call for your terminal or AI client. A browser call is shown only when a real response comes back — never a simulated one.</p>
+      <dl class="hero-stats" aria-label="Snapshot summary">
+        <div><dt>Servers</dt><dd id="stat-servers">2</dd></div>
+        <div><dt>Tools</dt><dd id="stat-tools">31</dd></div>
+        <div><dt>Auth</dt><dd>None</dd></div>
+        <div><dt>Schema snapshot</dt><dd id="stat-snapshot">loading…</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="console" aria-label="MCP playground">
+    <aside class="explorer" aria-label="Servers and tools">
+      <div class="explorer-block">
+        <h2 class="explorer-title">Server</h2>
+        <div class="seg-group server-tabs" id="server-tabs" role="group" aria-label="Choose an MCP server"></div>
+        <div class="server-card" id="server-card">
+          <p class="server-card-name"><span id="server-name">…</span> <span class="version-tag" id="server-version"></span></p>
+          <div class="endpoint-row">
+            <code id="server-endpoint">…</code>
+            <button type="button" class="icon-btn" id="copy-endpoint" aria-label="Copy endpoint URL" title="Copy endpoint URL">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V3.8C3 3.2 3.4 2.8 4 2.8h6.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <p class="server-line" id="server-protocol"></p>
+          <p class="server-line" id="server-snapshot-line"></p>
+          <p class="server-line cors-line" id="server-cors-line"></p>
+          <button type="button" class="btn btn-quiet btn-small" id="probe-live">Probe live connection</button>
+          <p class="probe-result" id="probe-result" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="explorer-block explorer-search">
+        <label class="explorer-title" for="tool-search">Tools</label>
+        <div class="search-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input id="tool-search" type="search" placeholder="Search by name or keyword" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <p class="tool-count" id="tool-count" aria-live="polite"></p>
+      </div>
+
+      <nav class="tool-list" id="tool-list" aria-label="Tools on the selected server"></nav>
+    </aside>
+
+    <section class="workspace" aria-label="Selected tool">
+      <div id="workspace-empty" class="workspace-empty" hidden>
+        <p>Loading the live schema snapshot…</p>
+      </div>
+
+      <div id="workspace-content">
+        <header class="tool-head">
+          <div class="tool-head-top">
+            <p class="crumb"><span id="crumb-server">Korea Tools</span> <span aria-hidden="true">/</span> <code id="crumb-tool">tool</code></p>
+            <div class="badges" id="tool-badges"></div>
+          </div>
+          <h2 id="tool-title">Select a tool</h2>
+          <p class="tool-desc" id="tool-desc"></p>
+        </header>
+
+        <div class="action-bar" role="group" aria-label="Call actions">
+          <button type="button" class="btn btn-primary" id="run-call">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.8v10.4L13 8z" fill="currentColor"/></svg>
+            Run tools/call
+          </button>
+          <button type="button" class="btn" id="copy-curl">Copy cURL</button>
+          <button type="button" class="btn" id="copy-config">Copy MCP config</button>
+          <button type="button" class="btn btn-quiet" id="reset-form">Reset</button>
+        </div>
+
+        <div class="work-grid">
+          <div class="panel form-panel">
+            <div class="panel-head">
+              <h3>Request</h3>
+              <div class="seg-group seg-small" role="group" aria-label="Request editor mode">
+                <button type="button" class="seg-btn" id="mode-form" aria-pressed="true">Form</button>
+                <button type="button" class="seg-btn" id="mode-raw" aria-pressed="false">Raw JSON</button>
+              </div>
+            </div>
+
+            <div class="preset-row" id="preset-row">
+              <span class="preset-label" id="preset-label">Samples</span>
+              <div class="preset-chips" id="preset-chips" role="group" aria-labelledby="preset-label"></div>
+            </div>
+
+            <form id="call-form" novalidate autocomplete="off">
+              <div id="form-fields" class="fields"></div>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+            </form>
+
+            <div id="raw-wrap" class="raw-wrap" hidden>
+              <label for="raw-input">arguments (JSON object)</label>
+              <textarea id="raw-input" rows="14" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="raw-hint"></textarea>
+              <p class="hint" id="raw-hint">This editor holds the <code>arguments</code> object of the JSON-RPC request. Switching back to Form rebuilds the fields from the schema (keys outside the schema are dropped).</p>
+              <p class="form-error" id="raw-error" role="alert" hidden></p>
+            </div>
+
+            <details class="schema-details">
+              <summary>Input schema (JSON)</summary>
+              <pre class="code-block" id="schema-view" tabindex="0"></pre>
+            </details>
+          </div>
+
+          <div class="panel response-panel" id="response-panel">
+            <div class="panel-head">
+              <h3>Response</h3>
+              <div class="seg-group seg-small" role="group" aria-label="Response view">
+                <button type="button" class="seg-btn" id="resp-tab-pretty" aria-pressed="true">Pretty</button>
+                <button type="button" class="seg-btn" id="resp-tab-raw" aria-pressed="false">Raw</button>
+                <button type="button" class="seg-btn" id="resp-tab-request" aria-pressed="false">Request</button>
+              </div>
+            </div>
+
+            <div class="response-meta" id="response-meta" aria-live="polite"></div>
+            <div class="response-summary" id="response-summary"></div>
+            <div class="response-body" id="response-body" tabindex="0">
+              <p class="response-empty">No call yet. Choose a tool, adjust the arguments, then press <strong>Run tools/call</strong>.</p>
+              <p class="response-empty-sub">The request goes straight from this page to the live endpoint. If the endpoint blocks browser calls with CORS, you will see the exact error and a terminal command for the same call — never a simulated result.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section id="connect" class="section" aria-labelledby="connect-title">
+    <div class="section-head">
+      <h2 id="connect-title">Connect your client</h2>
+      <p>Both servers are stateless Streamable HTTP MCP endpoints: POST JSON-RPC 2.0 to <code>/mcp</code>. No session ID, no OAuth, no API key. The snippet below follows the server selected in the console (<span id="connect-server-name">Korea Tools</span>).</p>
+    </div>
+
+    <div class="connect-layout">
+      <div class="panel connect-panel">
+        <div class="seg-group" id="client-tabs" role="group" aria-label="Client"></div>
+        <div class="config-head">
+          <p class="config-file" id="config-file">.mcp.json</p>
+          <button type="button" class="btn btn-small" id="copy-config-main">Copy</button>
+        </div>
+        <pre class="code-block" id="config-code" tabindex="0"></pre>
+        <p class="config-note" id="config-note"></p>
+      </div>
+
+      <div class="endpoint-cards" id="endpoint-cards">
+        <!-- rendered from tools-snapshot.json -->
+      </div>
+    </div>
+  </section>
+
+  <section id="limits" class="section" aria-labelledby="limits-title">
+    <div class="section-head">
+      <h2 id="limits-title">How it works &amp; limits</h2>
+      <p>What this page does, what the servers do with your input, and where the edges are.</p>
+    </div>
+    <div class="limits-grid">
+      <article class="limit-card">
+        <h3>Live calls depend on CORS</h3>
+        <p id="cors-note">This page attempts a real <code>POST</code> from your browser. The result is displayed only if the server returns a readable JSON-RPC response.</p>
+        <p>If the server does not allow this origin, the browser blocks the response and the Response pane shows the error plus a <code>cURL</code> and Python command that run the same call from your terminal. If the servers start sending <code>Access-Control-Allow-Origin</code> for this page, the status pill switches to Live automatically.</p>
+      </article>
+      <article class="limit-card">
+        <h3>No storage, no tracking</h3>
+        <p>No cookies, no analytics, no <code>localStorage</code> or <code>sessionStorage</code>. Argument values live in memory until you close or reload the tab, and are sent only to the MCP endpoint you selected when you press Run.</p>
+        <p>The servers state that inputs are used only to compute the response and are not stored; usage counters record tool names only. Platform connection metadata is subject to Cloudflare policy.</p>
+      </article>
+      <article class="limit-card">
+        <h3>Estimates, not advice</h3>
+        <p><strong>Korea Tools</strong> calculators are simplified general-information estimates, not legal, tax or financial advice. Successful results carry a <code>receipt {id, as_of}</code> and a <code>source_page</code> — verify at the official source before filing, applying or paying.</p>
+        <p><strong>Global Format Tools</strong> checks format and checksum only; it never proves existence, issuance, ownership or reachability. Do not send personal information, secrets or full payment credentials.</p>
+      </article>
+      <article class="limit-card">
+        <h3>Rate limits &amp; freshness</h3>
+        <p>Both endpoints are free and public with rate limits and no SLA. Tool schemas shown here come from <code>tools-snapshot.json</code>, captured from the live servers via <code>initialize</code> and <code>tools/list</code> (<span id="limits-snapshot">…</span>). Rebuild it with <code>python3 scripts/build_snapshot.py</code>.</p>
+        <p>Protocol version <code id="limits-protocol">2025-06-18</code>. Stateless: a single <code>tools/call</code> POST works without a prior <code>initialize</code>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="catalog" class="section" aria-labelledby="catalog-title">
+    <div class="section-head">
+      <h2 id="catalog-title">Tool catalog</h2>
+      <p>Every tool on both servers, captured from the live <code>tools/list</code> response.</p>
+    </div>
+    <!-- CATALOG:START -->
+<div class="catalog-grid">
+  <article class="catalog-card">
+    <h3>Korea Tools <span class="version-tag">v0.7.4</span> <span class="version-tag">24 tools</span></h3>
+    <p class="cat-meta">https://korea-tools.tlschs10038.workers.dev/mcp</p>
+    <ul class="catalog-list">
+      <li><code>korea_deadlines</code><span><strong>Korea Contest &amp; Grant Deadlines</strong> — List Korean contest/grant/scholarship deadlines (공모전·지원금 마감 목록), filtered by keyword/category/within_days.</span></li>
+      <li><code>korea_net_salary</code><span><strong>Korea Net Salary Calculator</strong> — Korean monthly take-home pay after deductions (월급 실수령액).</span></li>
+      <li><code>korea_income_tax</code><span><strong>Korea Income Tax Calculator</strong> — Korean annual income tax: year-end settlement (연말정산) or comprehensive (종합소득세).</span></li>
+      <li><code>korea_benefit_match</code><span><strong>Korea Benefit &amp; Grant Matcher</strong> — Match profile/age/interests to Korean grant/contest candidates (프로필 맞춤 지원금 후보 매칭; keyword matching, not an eligibility decision).</span></li>
+      <li><code>korea_car_tax</code><span><strong>Korea Car Tax Calculator</strong> — Korean annual car tax (자동차세, 연납 공제 포함; EV flat rate).</span></li>
+      <li><code>korea_deadline_digest</code><span><strong>Korea Deadline Digest (This Week / This Month)</strong> — Korean deadlines grouped by urgency for a briefing (이번 주·이번 달 마감 브리핑·요약).</span></li>
+      <li><code>korea_holidays</code><span><strong>Korea Public Holidays &amp; Business Days</strong> — Korean public/substitute holidays (공휴일·대체공휴일) 2026-2027, or business-day count.</span></li>
+      <li><code>korea_vat</code><span><strong>Korea VAT Calculator</strong> — Korean VAT 10% (부가가치세·부가세) from supply amount or reverse from total.</span></li>
+      <li><code>korea_property_tax</code><span><strong>Korea Property Tax Calculator (2026)</strong> — Yearly Korean housing property tax (재산세) from official price (공시가격).</span></li>
+      <li><code>korea_acquisition_tax</code><span><strong>Korea Housing Acquisition Tax Calculator</strong> — One-time Korean home purchase tax (취득세·주택 구입 세금).</span></li>
+      <li><code>korea_unemployment</code><span><strong>Korea Unemployment Benefit Calculator (2026)</strong> — Korean unemployment benefit (실업급여): daily amount, days, total.</span></li>
+      <li><code>korea_minimum_wage</code><span><strong>Korea Minimum Wage &amp; Weekly Holiday Pay</strong> — Korean minimum wage (최저임금) 2026/2027 and weekly holiday pay (주휴수당).</span></li>
+      <li><code>korea_severance</code><span><strong>Korea Severance Pay Calculator</strong> — Korean severance pay + retirement income tax (퇴직금·퇴직소득세, 세후) from hire/last-work dates and monthly salary.</span></li>
+      <li><code>korea_annual_leave</code><span><strong>Korea Annual Leave Calculator</strong> — Korean annual leave days (연차 개수, 근로기준법 제60조) by years of service, plus unused-leave pay (연차수당).</span></li>
+      <li><code>korea_loan</code><span><strong>Korea Loan Repayment Calculator</strong> — Loan repayment math (대출 상환: 원리금균등/원금균등/만기일시).</span></li>
+      <li><code>korea_savings</code><span><strong>Korea Deposit &amp; Installment Savings Calculator</strong> — Korean deposit/installment savings maturity after 15.4% interest tax (예금·적금 만기).</span></li>
+      <li><code>korea_rent_conversion</code><span><strong>Korea Jeonse-Monthly Rent Conversion Calculator</strong> — Convert Korean jeonse deposit to monthly rent and back, with legal cap check (전월세 전환율·법정 상한).</span></li>
+      <li><code>korea_brokerage</code><span><strong>Korea Real Estate Brokerage Fee Calculator</strong> — Korean housing brokerage fee cap (부동산 중개보수 상한, 매매/임대차).</span></li>
+      <li><code>korea_marriage_tax_credit</code><span><strong>Korea Marriage Tax Credit Calculator</strong> — Korean marriage tax credit (혼인세액공제, 2024-2026 신고, 각 50만원 한도).</span></li>
+      <li><code>korea_capital_gains_tax</code><span><strong>Korea Capital Gains Tax Calculator (Simplified)</strong> — Simplified Korean housing capital gains tax estimate (양도소득세 간이, not tax advice).</span></li>
+      <li><code>korea_social_insurance</code><span><strong>Korea Social Insurance Premiums Calculator</strong> — Korean four major insurance premiums only, worker + employer (4대보험료만, 산재 제외).</span></li>
+      <li><code>korea_year_end_settlement</code><span><strong>Korea Year-End Tax Settlement Calculator (Detailed Simplified)</strong> — Detailed simplified Korean year-end settlement with card/pension/rent/child credits (연말정산 간이 상세·환급).</span></li>
+      <li><code>korea_lease_safety</code><span><strong>Korea Jeonse Lease Safety Check (Simplified)</strong> — Simplified jeonse safety ratios and HUG numeric criteria incl.</span></li>
+      <li><code>korea_grad_pay</code><span><strong>Korea Graduate Student Pay Calculator (Simplified)</strong> — Simplified Korean graduate student pay: work/other/exempt scholarship, withholding, May settlement, EITC estimate (대학원생 인건비·연구비 간이).</span></li>
+    </ul>
+  </article>
+  <article class="catalog-card">
+    <h3>Global Format Tools <span class="version-tag">v0.1.5</span> <span class="version-tag">7 tools</span></h3>
+    <p class="cat-meta">https://global-format-tools.tlschs10038.workers.dev/mcp</p>
+    <ul class="catalog-list">
+      <li><code>iban_format_validate</code><span><strong>IBAN Format Validator</strong> — Validate IBAN format, country length and mod-97 checksum only; does not verify account existence or ownership.</span></li>
+      <li><code>phone_format_validate</code><span><strong>Phone E.164 Format Validator</strong> — Validate international phone number E.164 shape and recognize calling code only; does not verify assignment or reachability.</span></li>
+      <li><code>postal_format_validate</code><span><strong>Postal Code Format Validator</strong> — Validate postal code pattern for supported countries only; does not verify an address exists.</span></li>
+      <li><code>email_format_validate</code><span><strong>Email Format Validator</strong> — Validate email address syntax only; does not verify mailbox/domain existence or deliverability.</span></li>
+      <li><code>identifier_checksum_validate</code><span><strong>Identifier Checksum Validator</strong> — Validate format/checksum for ISIN, LEI, GTIN (8/12/13/14) or ISBN (10/13) only; does not verify issuance or registration.</span></li>
+      <li><code>country_facts</code><span><strong>Country Facts Lookup</strong> — Basic static facts for supported countries: ISO codes, currency and calling code.</span></li>
+      <li><code>business_days</code><span><strong>Business Days Calculator</strong> — Count weekdays between dates or add business days, excluding weekends only (public holidays NOT included).</span></li>
+    </ul>
+  </article>
+</div>
+    <!-- CATALOG:END -->
+    <noscript><p class="noscript-note">JavaScript is off, so the interactive console is unavailable. The catalog above and the endpoint URLs still work: <code>https://korea-tools.tlschs10038.workers.dev/mcp</code> and <code>https://global-format-tools.tlschs10038.workers.dev/mcp</code>.</p></noscript>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>MCP Sandbox — an unofficial developer playground by tlschs10038. Not affiliated with or endorsed by any government agency.</p>
+    <p class="footer-links">
+      <a href="https://korea-tools.tlschs10038.workers.dev/mcp" rel="noopener">Korea Tools endpoint</a>
+      <a href="https://global-format-tools.tlschs10038.workers.dev/mcp" rel="noopener">Global Format Tools endpoint</a>
+      <a href="tools-snapshot.json">Snapshot JSON</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/tlschs10038/mcp-sandbox" rel="noopener">Source</a>
+    </p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

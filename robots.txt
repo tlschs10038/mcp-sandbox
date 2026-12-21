@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tlschs10038.github.io/mcp-sandbox/sitemap.xml
