@@ -739,6 +739,7 @@ main { display: block; }
 .summary-row dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 650; min-width: 82px; }
 .summary-row dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
 .summary-row dd code { font-size: 11.5px; }
+.summary-row dd a { display: inline-block; box-sizing: border-box; min-height: 32px; padding: 8px 0; line-height: 1.4; overflow-wrap: anywhere; word-break: break-word; }
 
 .response-body {
   margin-top: 12px;

@@ -121,13 +121,13 @@ def run_viewport(b, cfg: dict) -> dict:
     page.wait_for_selector("#tool-list .tool-item", timeout=20000)
     page.wait_for_timeout(400)
     check("MCP Sandbox" in page.title(), f"{name}: title missing MCP Sandbox ({page.title()!r})")
-    check(page.locator("#tool-list .tool-item").count() == 24, f"{name}: expected 24 Korea Tools on load, got {page.locator('#tool-list .tool-item').count()}")
-    check(page.locator("#stat-tools").inner_text().strip() == "31", f"{name}: stat-tools != 31")
+    check(page.locator("#tool-list .tool-item").count() == 26, f"{name}: expected 26 Korea Tools on load, got {page.locator('#tool-list .tool-item').count()}")
+    check(page.locator("#stat-tools").inner_text().strip() == "33", f"{name}: stat-tools != 33")
     check("KST" in page.locator("#stat-snapshot").inner_text(), f"{name}: snapshot label missing KST")
     check(page.locator("#mode-pill").get_attribute("data-mode") == "snapshot", f"{name}: mode pill should start as snapshot")
-    check(page.locator("#catalog .catalog-list li").count() == 31, f"{name}: catalog should list 31 tools")
+    check(page.locator("#catalog .catalog-list li").count() == 33, f"{name}: catalog should list 33 tools")
     check(page.locator("#workspace-content").is_visible(), f"{name}: workspace not visible after load")
-    check("blocked" in page.locator("#server-cors-line").inner_text().lower(), f"{name}: cors line should report blocked")
+    check(any(k in page.locator("#server-cors-line").inner_text().lower() for k in ("allowed", "live")), f"{name}: cors line should report browser calls allowed ({page.locator('#server-cors-line').inner_text()!r})")
     check(page.locator("#tool-title").inner_text().strip() == "Korea Contest & Grant Deadlines", f"{name}: initial tool title unexpected: {page.locator('#tool-title').inner_text()!r}")
     overflow("initial")
     touch("initial")
@@ -184,39 +184,36 @@ def run_viewport(b, cfg: dict) -> dict:
     except Exception as e:
         print("  note: clipboard read unavailable:", str(e)[:80])
 
-    # ---------- live run -> honest CORS block ----------
+    # ---------- live run -> real tools/call success (CORS open) ----------
     page.locator("#run-call").click()
-    page.wait_for_selector("#response-body .block-notice", timeout=15000)
-    page.wait_for_timeout(150)
+    page.wait_for_function("() => { const t = document.getElementById('response-meta').textContent; return t.includes('HTTP 200') || t.includes('blocked') || t.includes('timed out'); }", timeout=30000)
+    page.wait_for_timeout(200)
     body_txt = page.locator("#response-body").inner_text()
     meta_txt = page.locator("#response-meta").inner_text()
-    check("CORS" in body_txt, f"{name}: block notice should mention CORS")
-    check("No response" in body_txt, f"{name}: block notice should say No response")
-    check("curl -sS -X POST" in body_txt and "https://korea-tools.tlschs10038.workers.dev/mcp" in body_txt, f"{name}: block notice missing cURL command")
-    check("python" in body_txt.lower() or "urllib.request" in body_txt, f"{name}: block notice missing Python snippet")
-    check("net_monthly_krw" not in body_txt, f"{name}: fabricated result leaked into blocked response!")
-    check("blocked in browser" in meta_txt, f"{name}: response meta missing blocked chip ({meta_txt!r})")
-    check(page.locator("#mode-pill").get_attribute("data-mode") == "snapshot", f"{name}: pill must stay in snapshot mode after CORS block")
+    check("HTTP 200" in meta_txt, f"{name}: expected live HTTP 200, got meta {meta_txt!r}")
+    check("isError: false" in meta_txt, f"{name}: expected isError: false, got meta {meta_txt!r}")
+    check("receipt kt-" in meta_txt, f"{name}: receipt chip missing ({meta_txt!r})")
+    check("net_monthly_krw" in body_txt, f"{name}: live salary response missing net_monthly_krw")
+    check(page.locator("#mode-pill").get_attribute("data-mode") == "live", f"{name}: mode pill should flip to live")
+    check("Live · browser calls allowed" in page.locator("#mode-pill-text").inner_text(), f"{name}: mode pill text mismatch")
+    check("live" in page.locator("#server-cors-line").inner_text().lower(), f"{name}: cors line did not switch to live")
     page.locator("#response-panel").scroll_into_view_if_needed()
     page.wait_for_timeout(250)
-    overflow("response_blocked")
-    touch("response_blocked")
-    shot("03-response-cors")
-    run_errors = errors_now()[len([e for e in console_all[:err_mark] if e["type"] == "error"]):]
-    all_err = errors_now()
-    if all_err and not expected_cors(all_err):
-        fail(f"{name}: unexpected console error during run: {[e['text'][:160] for e in all_err]}")
-    run_cors = [e for e in run_errors if e["type"] == "error"]
-    check(len(run_cors) >= 1 and all(expected_cors([e]) for e in run_cors), f"{name}: Run click should only produce browser CORS/network-block messages, got {[e['text'][:80] for e in run_cors]}")
-    print(f"  live Run click: browser logged {len(run_cors)} console message(s) for the blocked fetch (expected: CORS policy + ERR_FAILED)")
+    overflow("response_live")
+    touch("response_live")
+    shot("03-response-live")
+    run_errors = errors_now()
+    if run_errors:
+        fail(f"{name}: console errors during live run: {[e['text'][:160] for e in run_errors]}")
+    print("  live Run click: real tools/call answered HTTP 200 with receipt (0 console errors)")
 
     # ---------- probe live ----------
     page.locator("#probe-live").scroll_into_view_if_needed()
     page.locator("#probe-live").click()
     page.wait_for_function("() => { const t = document.getElementById('probe-result').textContent; return t.includes('Blocked') || t.includes('Live'); }", timeout=15000)
     probe_txt = page.locator("#probe-result").inner_text()
-    check("Blocked" in probe_txt, f"{name}: probe should honestly report Blocked, got {probe_txt!r}")
-    check(page.locator("#mode-pill").get_attribute("data-mode") == "snapshot", f"{name}: pill must stay snapshot after blocked probe")
+    check("Live: initialize returned" in probe_txt, f"{name}: probe should report Live initialize, got {probe_txt!r}")
+    check(page.locator("#mode-pill").get_attribute("data-mode") == "live", f"{name}: pill should stay live after probe")
 
     # ---------- global tools server ----------
     page.locator('#server-tabs .seg-btn[data-server="global-format-tools"]').click()
@@ -230,14 +227,15 @@ def run_viewport(b, cfg: dict) -> dict:
     page.wait_for_timeout(120)
     check(page.locator("#f-country_code").input_value() == "KR", f"{name}: country preset did not set KR")
     page.locator("#run-call").click()
-    page.wait_for_selector("#response-body .block-notice", timeout=15000)
-    page.wait_for_timeout(120)
+    page.wait_for_function("() => { const t = document.getElementById('response-meta').textContent; return t.includes('HTTP 200') || t.includes('blocked') || t.includes('timed out'); }", timeout=30000)
+    page.wait_for_timeout(150)
+    gmeta = page.locator("#response-meta").inner_text()
     gbody = page.locator("#response-body").inner_text()
-    check("https://global-format-tools.tlschs10038.workers.dev/mcp" in gbody and "CORS" in gbody, f"{name}: global block notice missing endpoint/CORS")
-    check("South Korea" not in gbody, f"{name}: fabricated country result in blocked pane")
-    overflow("global_blocked")
-    touch("global_blocked")
-    shot("04-global-blocked")
+    check("HTTP 200" in gmeta and "isError: false" in gmeta, f"{name}: global live call failed ({gmeta!r})")
+    check("South Korea" in gbody or '"KR"' in gbody or "KOR" in gbody, f"{name}: global live response missing KR country facts")
+    overflow("global_live")
+    touch("global_live")
+    shot("04-global-live")
 
     # ---------- connect section ----------
     page.locator("#connect").scroll_into_view_if_needed()
@@ -275,11 +273,11 @@ def run_viewport(b, cfg: dict) -> dict:
     page.wait_for_timeout(300)
     page.locator("#tool-search").fill("annual_leave")
     page.wait_for_timeout(200)
-    check(page.locator("#tool-count").inner_text().strip() == "1 of 24 tools", f"{name}: search 'annual_leave' count mismatch ({page.locator('#tool-count').inner_text()!r})")
+    check(page.locator("#tool-count").inner_text().strip() == "1 of 26 tools", f"{name}: search 'annual_leave' count mismatch ({page.locator('#tool-count').inner_text()!r})")
     check(page.locator("#tool-list .tool-item").count() == 1, f"{name}: search 'annual_leave' should show 1 item")
     page.locator("#tool-search").fill("")
     page.wait_for_timeout(200)
-    check(page.locator("#tool-list .tool-item").count() == 24, f"{name}: clearing search should restore 24 tools")
+    check(page.locator("#tool-list .tool-item").count() == 26, f"{name}: clearing search should restore 26 tools")
 
     # ---------- storage / cookies ----------
     storage = page.evaluate("() => ({ls: localStorage.length, ss: sessionStorage.length, ck: document.cookie})")
@@ -304,33 +302,28 @@ def run_viewport(b, cfg: dict) -> dict:
 
     # ---------- summary of this viewport ----------
     load_err_list = [e for e in console_all if e["type"] == "error"]
-    cors_noise = [e for e in load_err_list if any(a in e["text"] for a in ("CORS", "Access-Control-Allow-Origin", "Failed to fetch", "net::ERR_FAILED"))]
-    other_err = [e for e in load_err_list if e not in cors_noise]
+    other_err = load_err_list
     if other_err:
-        fail(f"{name}: non-CORS console errors: {[e['text'][:140] for e in other_err]}")
+        fail(f"{name}: console errors: {[e['text'][:140] for e in other_err]}")
     if pageerrors:
         fail(f"{name}: page errors: {pageerrors}")
-    real_failed = [r for r in failed_reqs if "workers.dev/mcp" not in r]
+    real_failed = failed_reqs
     if real_failed:
         fail(f"{name}: failed requests: {real_failed[:4]}")
-    mcp_failed = [r for r in failed_reqs if "workers.dev/mcp" in r]
-    # any failed request to the MCP endpoints must be the deliberate live attempt
-    if len(mcp_failed) < 3 and "/mcp" not in URL:
-        fail(f"{name}: expected 3 deliberate MCP fetch failures (run x2 + probe), got {len(mcp_failed)}")
     if bad_responses:
         fail(f"{name}: HTTP >=400 responses: {bad_responses[:4]}")
 
     max_overflow = max((d for _, d in stats["overflow"]), default=0)
     touch_violations = sum(len(x) for _, x in stats["touch"])
-    print(f"  console errors: {len(other_err)} unexpected · {len(cors_noise)} CORS messages from deliberate live attempts")
-    print(f"  pageerrors: {len(pageerrors)} · failed non-MCP requests: {len(real_failed)} · MCP failed fetches: {len(mcp_failed)} · HTTP>=400: {len(bad_responses)}")
+    print(f"  console errors: {len(other_err)}")
+    print(f"  pageerrors: {len(pageerrors)} · failed requests: {len(real_failed)} · HTTP>=400: {len(bad_responses)}")
     print(f"  max horizontal overflow: {max_overflow}px · touch targets <32px: {touch_violations}")
     print(f"  screenshots: {len(stats['shots'])}")
     ctx.close()
     return {
         "name": name,
         "unexpected_console": len(other_err),
-        "cors_console": len(cors_noise),
+        "cors_console": 0,
         "pageerrors": len(pageerrors),
         "overflow": max_overflow,
         "touch": touch_violations,
@@ -344,7 +337,7 @@ def main() -> int:
         browser.close()
     print("\n=== summary")
     for r in results:
-        print(f"  {r['name']}: unexpected console errors {r['unexpected_console']}, CORS messages {r['cors_console']}, page errors {r['pageerrors']}, overflow {r['overflow']}px, touch<32 {r['touch']}")
+        print(f"  {r['name']}: console errors {r['unexpected_console']}, page errors {r['pageerrors']}, overflow {r['overflow']}px, touch<32 {r['touch']}")
     if failures:
         print(f"\n{len(failures)} FAILURES")
         return 1
