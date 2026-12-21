@@ -6,6 +6,7 @@ Default URL: http://localhost:8080/
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -124,7 +125,15 @@ def run_viewport(b, cfg: dict) -> dict:
     check(page.locator("#tool-list .tool-item").count() == 26, f"{name}: expected 26 Korea Tools on load, got {page.locator('#tool-list .tool-item').count()}")
     check(page.locator("#stat-tools").inner_text().strip() == "33", f"{name}: stat-tools != 33")
     check("KST" in page.locator("#stat-snapshot").inner_text(), f"{name}: snapshot label missing KST")
-    check(page.locator("#mode-pill").get_attribute("data-mode") == "snapshot", f"{name}: mode pill should start as snapshot")
+    snap = json.loads((ROOT / "tools-snapshot.json").read_text(encoding="utf-8"))
+    cors_ok = all(s.get("cors", {}).get("browser_callable") for s in snap["servers"])
+    pill_mode0 = page.locator("#mode-pill").get_attribute("data-mode")
+    pill_text0 = page.locator("#mode-pill-text").inner_text().strip()
+    if cors_ok:
+        check(pill_mode0 == "ready" and pill_text0 == "Live-ready · press Run",
+              f"{name}: mode pill should start live-ready when snapshot CORS allows browser calls (got {pill_mode0!r} / {pill_text0!r})")
+    else:
+        check(pill_mode0 == "snapshot", f"{name}: mode pill should start as snapshot (got {pill_mode0!r})")
     check(page.locator("#catalog .catalog-list li").count() == 33, f"{name}: catalog should list 33 tools")
     check(page.locator("#workspace-content").is_visible(), f"{name}: workspace not visible after load")
     check(any(k in page.locator("#server-cors-line").inner_text().lower() for k in ("allowed", "live")), f"{name}: cors line should report browser calls allowed ({page.locator('#server-cors-line').inner_text()!r})")

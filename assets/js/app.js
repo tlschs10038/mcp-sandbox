@@ -240,10 +240,16 @@
     var pill = $("mode-pill");
     var text = $("mode-pill-text");
     var live = state.liveStatus[state.serverId];
+    var server = activeServer();
+    var corsReady = !!(server && server.cors && server.cors.browser_callable);
     if (live && live.state === "live") {
       pill.dataset.mode = "live";
       text.textContent = "Live · browser calls allowed";
       pill.title = "A real JSON-RPC response was received from this server in this browser.";
+    } else if ((!live || live.state !== "blocked") && corsReady) {
+      pill.dataset.mode = "ready";
+      text.textContent = "Live-ready · press Run";
+      pill.title = "The schema snapshot measured Access-Control-Allow-Origin as allowed. Press Run or Probe to send a real call from this browser.";
     } else {
       pill.dataset.mode = "snapshot";
       text.textContent = "Snapshot mode";
