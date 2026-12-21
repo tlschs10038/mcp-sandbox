@@ -18,7 +18,8 @@ END = "<!-- CATALOG:END -->"
 
 def first_sentence(text: str) -> str:
     text = re.sub(r"\s+", " ", (text or "").strip())
-    m = re.match(r"(.+?[.!?])(\s|$)", text)
+    # Do not cut at an abbreviation such as "incl." inside parentheses: the next word starts lowercase.
+    m = re.match(r"(.+?[.!?])(?=\s+[A-Z가-힣(\"']|\s*$)", text)
     return (m.group(1) if m else text).strip()
 
 
