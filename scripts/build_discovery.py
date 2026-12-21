@@ -45,11 +45,12 @@ def catalog_html(snap: dict) -> str:
 
 
 def llms_txt(snap: dict) -> str:
+    counts = {s["id"]: s["tool_count"] for s in snap["servers"]}
     lines = [
         "# MCP Sandbox",
         "",
         "> A static browser console and schema reference for two free, unauthenticated remote MCP servers: "
-        "Korea Tools (24 tools) and Global Format Tools (7 tools). It shows each tool's live JSON Schema, "
+        f"Korea Tools ({counts.get('korea-tools', '?')} tools) and Global Format Tools ({counts.get('global-format-tools', '?')} tools). It shows each tool's live JSON Schema, "
         "builds a JSON-RPC 2.0 tools/call request, and provides copyable cURL, Python and client configs. "
         "It never simulates a result when a browser CORS block prevents a live call.",
         "",

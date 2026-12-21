@@ -436,6 +436,57 @@
           "household": "single"
         }
       }
+    ],
+    "korea_gift_tax": [
+      {
+        "label": "₩100,000,000 · parent (ascendant)",
+        "arguments": {
+          "gift_amount_krw": 100000000,
+          "relation": "ascendant"
+        }
+      },
+      {
+        "label": "₩300,000,000 · grandchild · generation-skipping",
+        "arguments": {
+          "gift_amount_krw": 300000000,
+          "relation": "ascendant",
+          "skip_generation": true
+        }
+      },
+      {
+        "label": "₩200,000,000 · parent · marriage deduction",
+        "arguments": {
+          "gift_amount_krw": 200000000,
+          "relation": "ascendant",
+          "marriage_gift": true
+        }
+      }
+    ],
+    "korea_date_calc": [
+      {
+        "label": "만 나이 · born 1995-05-15 · as of 2026-12-21",
+        "arguments": {
+          "mode": "man_age",
+          "birth_date": "1995-05-15",
+          "ref_date": "2026-12-21"
+        }
+      },
+      {
+        "label": "D-day · 2026-12-21 → 2026-12-31",
+        "arguments": {
+          "mode": "dday",
+          "base_date": "2026-12-21",
+          "target_date": "2026-12-31"
+        }
+      },
+      {
+        "label": "Business days · +3 from 2026-12-24",
+        "arguments": {
+          "mode": "business_days",
+          "start_date": "2026-12-24",
+          "add_days": 3
+        }
+      }
     ]
   },
   "global-format-tools": {

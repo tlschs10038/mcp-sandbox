@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21T21:37:01+09:00",
- "generated_at_label": "2026-12-21 21:37 KST",
+ "generated_at": "2026-12-21T22:07:01+09:00",
+ "generated_at_label": "2026-12-21 22:07 KST",
  "protocol_version": "2025-06-18",
  "capture_method": "Live JSON-RPC POST (initialize, tools/list) captured by scripts/build_snapshot.py",
  "servers": [
@@ -10,10 +10,10 @@
    "endpoint": "https://korea-tools.tlschs10038.workers.dev/mcp",
    "repo": "https://github.com/tlschs10038/korea-tools",
    "homepage": "https://tlschs10038.github.io/calc/",
-   "version": "0.7.4",
+   "version": "0.8.0",
    "server_info": {
     "name": "korea-tools",
-    "version": "0.7.4",
+    "version": "0.8.0",
     "title": "Korea Tools"
    },
    "protocol_version": "2025-06-18",
@@ -21,7 +21,7 @@
    "capabilities": {
     "tools": {}
    },
-   "tool_count": 24,
+   "tool_count": 26,
    "tools": [
     {
      "name": "korea_deadlines",
@@ -1321,6 +1321,159 @@
       },
       "additionalProperties": false
      }
+    },
+    {
+     "name": "korea_gift_tax",
+     "title": "Korea Gift Tax Calculator",
+     "annotations": {
+      "title": "Korea Gift Tax Calculator",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     },
+     "description": "Korean gift tax estimate (증여세) from gift amount and relationship: deductions, 10-year aggregation, marriage/childbirth deduction, generation-skipping surcharge, filing credit. Ex: {gift_amount_krw:100000000,relation:\"ascendant\"}",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "gift_amount_krw": {
+        "type": "number",
+        "description": "이번 증여재산가액 원",
+        "minimum": 0,
+        "maximum": 1000000000000000
+       },
+       "relation": {
+        "type": "string",
+        "enum": [
+         "spouse",
+         "ascendant",
+         "descendant",
+         "relative",
+         "other"
+        ],
+        "description": "spouse=배우자|ascendant=직계존속|descendant=직계비속|relative=기타친족|other=그 외",
+        "maxLength": 500
+       },
+       "minor": {
+        "type": "boolean",
+        "description": "수증자 미성년 def false",
+        "default": false
+       },
+       "skip_generation": {
+        "type": "boolean",
+        "description": "세대생략 증여 def false",
+        "default": false
+       },
+       "parent_deceased": {
+        "type": "boolean",
+        "description": "부모 사망 대습(할증 제외) def false",
+        "default": false
+       },
+       "prior_gift_krw": {
+        "type": "number",
+        "description": "10년 내 동일인 사전증여 합산액 원 def0",
+        "minimum": 0,
+        "maximum": 1000000000000000,
+        "default": 0
+       },
+       "prior_deduction_krw": {
+        "type": "number",
+        "description": "이미 공제받은 증여재산공제 원 def0",
+        "minimum": 0,
+        "maximum": 1000000000000000,
+        "default": 0
+       },
+       "marriage_gift": {
+        "type": "boolean",
+        "description": "혼인·출산 공제(직계존속만) def false",
+        "default": false
+       },
+       "marriage_used_krw": {
+        "type": "number",
+        "description": "이미 사용한 혼인·출산 공제 원 def0",
+        "minimum": 0,
+        "maximum": 100000000,
+        "default": 0
+       },
+       "filed": {
+        "type": "boolean",
+        "description": "기한 내 신고(3% 공제) def true",
+        "default": true
+       }
+      },
+      "required": [
+       "gift_amount_krw",
+       "relation"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "korea_date_calc",
+     "title": "Korea Age, D-Day & Business Day Calculator",
+     "annotations": {
+      "title": "Korea Age, D-Day & Business Day Calculator",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     },
+     "description": "Korean age, D-day and business-day calculator: 만 나이, D-day and date difference, and business days using 2026-2027 Korean public holidays (incl. election day). Ex: {mode:\"man_age\",birth_date:\"1995-05-15\"}",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "mode": {
+        "type": "string",
+        "enum": [
+         "man_age",
+         "dday",
+         "business_days"
+        ],
+        "description": "man_age=만 나이|dday=D-day|business_days=영업일",
+        "maxLength": 500
+       },
+       "birth_date": {
+        "type": "string",
+        "description": "생년월일 YYYY-MM-DD (man_age)",
+        "maxLength": 500
+       },
+       "ref_date": {
+        "type": "string",
+        "description": "만 나이 기준일 YYYY-MM-DD def 오늘(KST)",
+        "maxLength": 500
+       },
+       "base_date": {
+        "type": "string",
+        "description": "D-day 기준일 YYYY-MM-DD (dday)",
+        "maxLength": 500
+       },
+       "target_date": {
+        "type": "string",
+        "description": "D-day 대상일 YYYY-MM-DD (dday)",
+        "maxLength": 500
+       },
+       "start_date": {
+        "type": "string",
+        "description": "영업일 기준일 YYYY-MM-DD (business_days)",
+        "maxLength": 500
+       },
+       "end_date": {
+        "type": "string",
+        "description": "영업일 구간 끝 YYYY-MM-DD (add_days와 택1)",
+        "maxLength": 500
+       },
+       "add_days": {
+        "type": "integer",
+        "description": "N영업일 후/전 -1000~1000 (end_date와 택1)",
+        "minimum": -1000,
+        "maximum": 1000
+       }
+      },
+      "required": [
+       "mode"
+      ],
+      "additionalProperties": false
+     }
     }
    ],
    "samples": {
@@ -1760,15 +1913,66 @@
        "household": "single"
       }
      }
+    ],
+    "korea_gift_tax": [
+     {
+      "label": "₩100,000,000 · parent (ascendant)",
+      "arguments": {
+       "gift_amount_krw": 100000000,
+       "relation": "ascendant"
+      }
+     },
+     {
+      "label": "₩300,000,000 · grandchild · generation-skipping",
+      "arguments": {
+       "gift_amount_krw": 300000000,
+       "relation": "ascendant",
+       "skip_generation": true
+      }
+     },
+     {
+      "label": "₩200,000,000 · parent · marriage deduction",
+      "arguments": {
+       "gift_amount_krw": 200000000,
+       "relation": "ascendant",
+       "marriage_gift": true
+      }
+     }
+    ],
+    "korea_date_calc": [
+     {
+      "label": "만 나이 · born 1995-05-15 · as of 2026-12-21",
+      "arguments": {
+       "mode": "man_age",
+       "birth_date": "1995-05-15",
+       "ref_date": "2026-12-21"
+      }
+     },
+     {
+      "label": "D-day · 2026-12-21 → 2026-12-31",
+      "arguments": {
+       "mode": "dday",
+       "base_date": "2026-12-21",
+       "target_date": "2026-12-31"
+      }
+     },
+     {
+      "label": "Business days · +3 from 2026-12-24",
+      "arguments": {
+       "mode": "business_days",
+       "start_date": "2026-12-24",
+       "add_days": 3
+      }
+     }
     ]
    },
    "cors": {
     "tested_origin": "https://tlschs10038.github.io",
-    "options_status": 405,
-    "options_allow_origin": null,
+    "options_status": 204,
+    "options_allow_origin": "*",
     "post_with_origin_status": 200,
-    "post_allow_origin": null,
-    "browser_callable": false
+    "post_allow_origin": "*",
+    "browser_callable": true
    }
   },
   {
@@ -1777,10 +1981,10 @@
    "endpoint": "https://global-format-tools.tlschs10038.workers.dev/mcp",
    "repo": null,
    "homepage": "https://tlschs10038.github.io/tools/",
-   "version": "0.1.5",
+   "version": "0.1.6",
    "server_info": {
     "name": "global-format-tools",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "title": "Global Format Tools"
    },
    "protocol_version": "2025-06-18",
@@ -2115,11 +2319,11 @@
    },
    "cors": {
     "tested_origin": "https://tlschs10038.github.io",
-    "options_status": 405,
-    "options_allow_origin": null,
+    "options_status": 204,
+    "options_allow_origin": "*",
     "post_with_origin_status": 200,
-    "post_allow_origin": null,
-    "browser_callable": false
+    "post_allow_origin": "*",
+    "browser_callable": true
    }
   }
  ]

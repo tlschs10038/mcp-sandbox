@@ -1,20 +1,20 @@
 # MCP Sandbox
 
-> A static browser console and schema reference for two free, unauthenticated remote MCP servers: Korea Tools (24 tools) and Global Format Tools (7 tools). It shows each tool's live JSON Schema, builds a JSON-RPC 2.0 tools/call request, and provides copyable cURL, Python and client configs. It never simulates a result when a browser CORS block prevents a live call.
+> A static browser console and schema reference for two free, unauthenticated remote MCP servers: Korea Tools (26 tools) and Global Format Tools (7 tools). It shows each tool's live JSON Schema, builds a JSON-RPC 2.0 tools/call request, and provides copyable cURL, Python and client configs. It never simulates a result when a browser CORS block prevents a live call.
 
 Canonical URL: https://tlschs10038.github.io/mcp-sandbox/
-Schema snapshot: https://tlschs10038.github.io/mcp-sandbox/tools-snapshot.json (captured 2026-12-21 21:37 KST from live initialize + tools/list)
+Schema snapshot: https://tlschs10038.github.io/mcp-sandbox/tools-snapshot.json (captured 2026-12-21 22:07 KST from live initialize + tools/list)
 Privacy: https://tlschs10038.github.io/mcp-sandbox/privacy.html — no cookies, no analytics, no localStorage/sessionStorage
 
 ## Endpoints
 
 Both servers speak JSON-RPC 2.0 over stateless Streamable HTTP: POST to /mcp, Accept: application/json, text/event-stream. No auth, no API key, no session ID. A single tools/call POST works without a prior initialize. Protocol 2025-06-18. Rate limits apply.
 
-### Korea Tools (v0.7.4, 24 tools)
+### Korea Tools (v0.8.0, 26 tools)
 
 - Endpoint: https://korea-tools.tlschs10038.workers.dev/mcp
 - Server instructions: Free Korean data tools. Deadlines: korea_deadlines (plain list), korea_deadline_digest (urgency briefing), korea_benefit_match (profile-based candidates, not eligibility decisions). Money amounts are KRW; dates use Asia/Seoul. Calculators are simplified estimates - tell users to verify at the official source in each note/source_page before filing or applying. Each successful result carries receipt {id, as_of} (Asia/Seoul date): cite it as a footnote with the tool name and source_page, e.g. "Korea Tools korea_net_salary 2026-12-21 kt-1a2b3c4d <source_page>". Re-calling with the same input returns the same id while data and rates are unchanged; a different id means the result changed. The id is a short fingerprint of the result - it encodes no input and nothing is stored. Do not send personal information (names, resident/business numbers, account numbers). Inputs are used only to compute the response and are not stored by this server; usage statistics count tool names only. Platform connection metadata is subject to Cloudflare policy. Unofficial project, not affiliated with or endorsed by any government agency. Results are simplified general-information estimates, not legal, tax, or financial advice; verify at the official source before applying, filing, or paying. Questions or correction requests: https://github.com/tlschs10038/korea-tools/issues (public tracker - never post personal information there).
-- CORS at snapshot: OPTIONS HTTP 405, Access-Control-Allow-Origin absent (origin https://tlschs10038.github.io)
+- CORS at snapshot: OPTIONS HTTP 204, Access-Control-Allow-Origin * (origin https://tlschs10038.github.io)
 - Tools:
   - `korea_deadlines` — Korea Contest & Grant Deadlines: List Korean contest/grant/scholarship deadlines (공모전·지원금 마감 목록), filtered by keyword/category/within_days.
   - `korea_net_salary` — Korea Net Salary Calculator: Korean monthly take-home pay after deductions (월급 실수령액). [required: monthly_gross_krw]
@@ -40,12 +40,14 @@ Both servers speak JSON-RPC 2.0 over stateless Streamable HTTP: POST to /mcp, Ac
   - `korea_year_end_settlement` — Korea Year-End Tax Settlement Calculator (Detailed Simplified): Detailed simplified Korean year-end settlement with card/pension/rent/child credits (연말정산 간이 상세·환급). [required: annual_gross_krw]
   - `korea_lease_safety` — Korea Jeonse Lease Safety Check (Simplified): Simplified jeonse safety ratios and HUG numeric criteria incl. [required: deposit_krw, market_price_krw]
   - `korea_grad_pay` — Korea Graduate Student Pay Calculator (Simplified): Simplified Korean graduate student pay: work/other/exempt scholarship, withholding, May settlement, EITC estimate (대학원생 인건비·연구비 간이).
+  - `korea_gift_tax` — Korea Gift Tax Calculator: Korean gift tax estimate (증여세) from gift amount and relationship: deductions, 10-year aggregation, marriage/childbirth deduction, generation-skipping surcharge, filing credit. [required: gift_amount_krw, relation]
+  - `korea_date_calc` — Korea Age, D-Day & Business Day Calculator: Korean age, D-day and business-day calculator: 만 나이, D-day and date difference, and business days using 2026-2027 Korean public holidays (incl. [required: mode]
 
-### Global Format Tools (v0.1.5, 7 tools)
+### Global Format Tools (v0.1.6, 7 tools)
 
 - Endpoint: https://global-format-tools.tlschs10038.workers.dev/mcp
 - Server instructions: Free format/checksum validation only. Results never prove existence, issuance, ownership or usability. Inputs are not stored; identifier responses are masked. Do not send secrets or full payment credentials.
-- CORS at snapshot: OPTIONS HTTP 405, Access-Control-Allow-Origin absent (origin https://tlschs10038.github.io)
+- CORS at snapshot: OPTIONS HTTP 204, Access-Control-Allow-Origin * (origin https://tlschs10038.github.io)
 - Tools:
   - `iban_format_validate` — IBAN Format Validator: Validate IBAN format, country length and mod-97 checksum only; does not verify account existence or ownership. [required: iban]
   - `phone_format_validate` — Phone E.164 Format Validator: Validate international phone number E.164 shape and recognize calling code only; does not verify assignment or reachability. [required: phone]

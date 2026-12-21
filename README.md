@@ -2,7 +2,7 @@
 
 A static, developer-facing console for two free, unauthenticated remote MCP servers:
 
-- **Korea Tools** — `https://korea-tools.tlschs10038.workers.dev/mcp` (24 tools: deadlines, taxes, payroll, housing, loans)
+- **Korea Tools** — `https://korea-tools.tlschs10038.workers.dev/mcp` (26 tools: deadlines, taxes, payroll, housing, loans, gift tax, age/date calculator)
 - **Global Format Tools** — `https://global-format-tools.tlschs10038.workers.dev/mcp` (7 tools: IBAN, phone, postal, email, identifier checksum, country facts, business days)
 
 **Live site:** https://tlschs10038.github.io/mcp-sandbox/
@@ -54,7 +54,7 @@ Both scripts use only the Python standard library. A plain browser-like `User-Ag
 
 ## CORS status
 
-At snapshot time (2026-12-21 21:30 KST) both Workers endpoints answered `OPTIONS` with **HTTP 405** and sent no `Access-Control-Allow-Origin` header, so browsers cannot read live responses from `https://tlschs10038.github.io`. The console therefore starts in **Snapshot mode**: it shows the schema snapshot, builds every request, and explains the exact block on a live attempt. If the endpoints add CORS headers for this origin, the console switches to **Live** automatically — no site change is needed.
+Both Workers endpoints now answer `OPTIONS` with **HTTP 204** and send `Access-Control-Allow-Origin: *` (Korea Tools v0.8.0, Global Format Tools v0.1.6), so browsers can call them directly from `https://tlschs10038.github.io` and the console runs in **Live** mode. The snapshot still records the CORS probe; if an endpoint ever drops the headers, the console falls back to **Snapshot mode** with the exact network error and a copyable `cURL` — no site change is needed.
 
 ## Tests
 

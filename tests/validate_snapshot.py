@@ -2,7 +2,7 @@
 """Validate tools-snapshot.json and run every curated sample against the live servers.
 
 Checks:
-  1. Snapshot structure: 2 servers, 24 + 7 tools, unique names, inputSchema shape, CORS probe fields.
+  1. Snapshot structure: 2 servers, 26 + 7 tools, unique names, inputSchema shape, CORS probe fields.
   2. Samples: every tool has >=1 sample; each sample only uses schema properties, satisfies required,
      types, enums and numeric/string bounds.
   3. Live: initialize + tools/list match the snapshot (version, tool names).
@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SNAP = ROOT / "tools-snapshot.json"
 UA = "mcp-sandbox-validate/1.0 (https://tlschs10038.github.io/mcp-sandbox/)"
-EXPECTED = {"korea-tools": 24, "global-format-tools": 7}
+EXPECTED = {"korea-tools": 26, "global-format-tools": 7}
 PROTOCOL = "2025-06-18"
 
 failures: list[str] = []
@@ -138,7 +138,7 @@ def main() -> int:
                 check_sample_against_schema(t, smp.get("arguments", {}), smp.get("label", ""))
         extra = [k for k in samples if k not in {t["name"] for t in s["tools"]}]
         ok(not extra, f"{s['id']}: samples for unknown tools {extra}")
-    ok(len(all_names) == len(set(all_names)) == 31 and total == 31, f"expected 31 unique tools, got {len(all_names)} / {len(set(all_names))}")
+    ok(len(all_names) == len(set(all_names)) == 33 and total == 33, f"expected 33 unique tools, got {len(all_names)} / {len(set(all_names))}")
     print(f"   tools: {total} · samples: {sum(len(v) for s in servers for v in s['samples'].values())}")
 
     print("2. Live initialize + tools/list vs snapshot")

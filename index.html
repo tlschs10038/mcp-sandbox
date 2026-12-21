@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MCP Sandbox — Korea Tools &amp; Global Format Tools testbed</title>
-<meta name="description" content="Browser testbed for two free remote MCP servers: inspect 31 tool schemas, build JSON-RPC arguments, and copy cURL, Python, or Claude Code, Cursor, VS Code and Claude Desktop configs. No auth, no key.">
+<meta name="description" content="Browser testbed for two free remote MCP servers: inspect 33 tool schemas, build JSON-RPC arguments, and copy cURL, Python, or Claude Code, Cursor, VS Code and Claude Desktop configs. No auth, no key.">
 <meta name="theme-color" content="#f6f6f3">
 <link rel="canonical" href="https://tlschs10038.github.io/mcp-sandbox/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MCP Sandbox">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="MCP Sandbox — inspect and test free MCP servers in the browser">
-<meta property="og:description" content="Live JSON Schema for 31 MCP tools across Korea Tools and Global Format Tools, with copyable cURL, Python and client configs. Never fakes a result.">
+<meta property="og:description" content="Live JSON Schema for 33 MCP tools across Korea Tools and Global Format Tools, with copyable cURL, Python and client configs. Never fakes a result.">
 <meta property="og:url" content="https://tlschs10038.github.io/mcp-sandbox/">
 <meta property="og:image" content="https://tlschs10038.github.io/mcp-sandbox/assets/img/og-cover.png">
 <meta property="og:image:type" content="image/png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="MCP Sandbox — a dark terminal card showing tool schemas and a tools/call request for two free MCP servers">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MCP Sandbox — inspect and test free MCP servers in the browser">
-<meta name="twitter:description" content="Inspect 31 MCP tool schemas, build arguments, and copy cURL, Python or Claude/Cursor/VS Code configs. No auth, no key.">
+<meta name="twitter:description" content="Inspect 33 MCP tool schemas, build arguments, and copy cURL, Python or Claude/Cursor/VS Code configs. No auth, no key.">
 <meta name="twitter:image" content="https://tlschs10038.github.io/mcp-sandbox/assets/img/og-cover.png">
 <meta name="twitter:image:alt" content="MCP Sandbox — tool schema inspector and call builder">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -35,14 +35,14 @@
       "@id": "https://tlschs10038.github.io/mcp-sandbox/#app",
       "name": "MCP Sandbox",
       "url": "https://tlschs10038.github.io/mcp-sandbox/",
-      "description": "Browser testbed for two free remote MCP servers (Korea Tools, 24 tools; Global Format Tools, 7 tools): schema inspector, JSON-RPC argument builder, response viewer and copyable cURL, Python and MCP client configurations.",
+      "description": "Browser testbed for two free remote MCP servers (Korea Tools, 26 tools; Global Format Tools, 7 tools): schema inspector, JSON-RPC argument builder, response viewer and copyable cURL, Python and MCP client configurations.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "featureList": [
-        "Live JSON Schema inspector for 31 MCP tools",
+        "Live JSON Schema inspector for 33 MCP tools",
         "Schema-driven tools/call request builder with sample presets",
         "JSON-RPC response viewer with latency, byte size, receipt and source_page summary",
         "Copy-ready cURL, Python, Claude Code, Cursor, VS Code and Claude Desktop snippets",
@@ -111,7 +111,7 @@
       <p class="lead">A working console for two free remote MCP servers. Read each tool's live JSON Schema, build arguments field by field or in raw JSON, and copy a ready-to-run call for your terminal or AI client. A browser call is shown only when a real response comes back — never a simulated one.</p>
       <dl class="hero-stats" aria-label="Snapshot summary">
         <div><dt>Servers</dt><dd id="stat-servers">2</dd></div>
-        <div><dt>Tools</dt><dd id="stat-tools">31</dd></div>
+        <div><dt>Tools</dt><dd id="stat-tools">33</dd></div>
         <div><dt>Auth</dt><dd>None</dd></div>
         <div><dt>Schema snapshot</dt><dd id="stat-snapshot">loading…</dd></div>
       </dl>
@@ -291,7 +291,7 @@
     <!-- CATALOG:START -->
 <div class="catalog-grid">
   <article class="catalog-card">
-    <h3>Korea Tools <span class="version-tag">v0.7.4</span> <span class="version-tag">24 tools</span></h3>
+    <h3>Korea Tools <span class="version-tag">v0.8.0</span> <span class="version-tag">26 tools</span></h3>
     <p class="cat-meta">https://korea-tools.tlschs10038.workers.dev/mcp</p>
     <ul class="catalog-list">
       <li><code>korea_deadlines</code><span><strong>Korea Contest &amp; Grant Deadlines</strong> — List Korean contest/grant/scholarship deadlines (공모전·지원금 마감 목록), filtered by keyword/category/within_days.</span></li>
@@ -318,10 +318,12 @@
       <li><code>korea_year_end_settlement</code><span><strong>Korea Year-End Tax Settlement Calculator (Detailed Simplified)</strong> — Detailed simplified Korean year-end settlement with card/pension/rent/child credits (연말정산 간이 상세·환급).</span></li>
       <li><code>korea_lease_safety</code><span><strong>Korea Jeonse Lease Safety Check (Simplified)</strong> — Simplified jeonse safety ratios and HUG numeric criteria incl.</span></li>
       <li><code>korea_grad_pay</code><span><strong>Korea Graduate Student Pay Calculator (Simplified)</strong> — Simplified Korean graduate student pay: work/other/exempt scholarship, withholding, May settlement, EITC estimate (대학원생 인건비·연구비 간이).</span></li>
+      <li><code>korea_gift_tax</code><span><strong>Korea Gift Tax Calculator</strong> — Korean gift tax estimate (증여세) from gift amount and relationship: deductions, 10-year aggregation, marriage/childbirth deduction, generation-skipping surcharge, filing credit.</span></li>
+      <li><code>korea_date_calc</code><span><strong>Korea Age, D-Day &amp; Business Day Calculator</strong> — Korean age, D-day and business-day calculator: 만 나이, D-day and date difference, and business days using 2026-2027 Korean public holidays (incl.</span></li>
     </ul>
   </article>
   <article class="catalog-card">
-    <h3>Global Format Tools <span class="version-tag">v0.1.5</span> <span class="version-tag">7 tools</span></h3>
+    <h3>Global Format Tools <span class="version-tag">v0.1.6</span> <span class="version-tag">7 tools</span></h3>
     <p class="cat-meta">https://global-format-tools.tlschs10038.workers.dev/mcp</p>
     <ul class="catalog-list">
       <li><code>iban_format_validate</code><span><strong>IBAN Format Validator</strong> — Validate IBAN format, country length and mod-97 checksum only; does not verify account existence or ownership.</span></li>
