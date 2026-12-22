@@ -292,7 +292,7 @@
     <!-- CATALOG:START -->
 <div class="catalog-grid">
   <article class="catalog-card">
-    <h3>Korea Tools <span class="version-tag">v0.8.1</span> <span class="version-tag">26 tools</span></h3>
+    <h3>Korea Tools <span class="version-tag">v0.8.6</span> <span class="version-tag">26 tools</span></h3>
     <p class="cat-meta">https://korea-tools.tlschs10038.workers.dev/mcp</p>
     <ul class="catalog-list">
       <li><code>korea_deadlines</code><span><strong>Korea Contest &amp; Grant Deadlines</strong> — List Korean contest/grant/scholarship deadlines (공모전·지원금 마감 목록), filtered by keyword/category/within_days.</span></li>
@@ -301,7 +301,7 @@
       <li><code>korea_benefit_match</code><span><strong>Korea Benefit &amp; Grant Matcher</strong> — Match profile/age/interests to Korean grant/contest candidates (프로필 맞춤 지원금 후보 매칭; keyword matching, not an eligibility decision). interests: array of keywords; comma-separated strings are also split.</span></li>
       <li><code>korea_car_tax</code><span><strong>Korea Car Tax Calculator</strong> — Korean annual car tax (자동차세, 연납 공제 포함; EV flat rate).</span></li>
       <li><code>korea_deadline_digest</code><span><strong>Korea Deadline Digest (This Week / This Month)</strong> — Korean deadlines grouped by urgency for a briefing (이번 주·이번 달 마감 브리핑·요약).</span></li>
-      <li><code>korea_holidays</code><span><strong>Korea Public Holidays &amp; Business Days</strong> — Korean public/substitute holidays (공휴일·대체공휴일) 2026-2027, or inclusive business-day count (both dates counted; for D-day/age use korea_date_calc).</span></li>
+      <li><code>korea_holidays</code><span><strong>Korea Public Holidays &amp; Business Days</strong> — Korean public/substitute holidays (공휴일·대체공휴일) 2026-2027, or business-day count excluding Korean holidays (한국 공휴일 제외 영업일 계산, both dates counted; D-day/age: korea_date_calc).</span></li>
       <li><code>korea_vat</code><span><strong>Korea VAT Calculator</strong> — Korean VAT 10% (부가가치세·부가세) from supply amount or reverse from total.</span></li>
       <li><code>korea_property_tax</code><span><strong>Korea Property Tax Calculator (2026)</strong> — Yearly Korean housing property tax (재산세) from official price (공시가격).</span></li>
       <li><code>korea_acquisition_tax</code><span><strong>Korea Housing Acquisition Tax Calculator</strong> — One-time Korean home purchase tax (취득세·주택 구입 세금).</span></li>
@@ -324,16 +324,16 @@
     </ul>
   </article>
   <article class="catalog-card">
-    <h3>Global Format Tools <span class="version-tag">v0.1.7</span> <span class="version-tag">7 tools</span></h3>
+    <h3>Global Format Tools <span class="version-tag">v0.1.12</span> <span class="version-tag">7 tools</span></h3>
     <p class="cat-meta">https://global-format-tools.tlschs10038.workers.dev/mcp</p>
     <ul class="catalog-list">
-      <li><code>iban_format_validate</code><span><strong>IBAN Format Validator</strong> — Validate IBAN format, country length and mod-97 checksum only; does not verify account existence or ownership.</span></li>
-      <li><code>phone_format_validate</code><span><strong>Phone E.164 Format Validator</strong> — Convert national numbers to E.164 first (drop the leading 0, prepend +country code).</span></li>
-      <li><code>postal_format_validate</code><span><strong>Postal Code Format Validator</strong> — Validate postal code pattern for supported countries only; does not verify an address exists.</span></li>
-      <li><code>email_format_validate</code><span><strong>Email Format Validator</strong> — Validate email address syntax only; does not verify mailbox/domain existence or deliverability.</span></li>
-      <li><code>identifier_checksum_validate</code><span><strong>Identifier Checksum Validator</strong> — Validate format/checksum for ISIN, LEI, GTIN (8/12/13/14) or ISBN (10/13) only; does not verify issuance or registration.</span></li>
+      <li><code>iban_format_validate</code><span><strong>IBAN Format Validator</strong> — IBAN format, country length and mod-97 checksum only; no account existence/ownership check.</span></li>
+      <li><code>phone_format_validate</code><span><strong>Phone E.164 Format Validator</strong> — E.164 phone shape and calling code only; no assignment/reachability check.</span></li>
+      <li><code>postal_format_validate</code><span><strong>Postal Code Format Validator</strong> — Postal code pattern for supported countries only; no address existence check.</span></li>
+      <li><code>email_format_validate</code><span><strong>Email Format Validator</strong> — Email syntax only; no mailbox/domain/deliverability check.</span></li>
+      <li><code>identifier_checksum_validate</code><span><strong>Identifier Checksum Validator</strong> — Format/checksum for ISIN, LEI, GTIN (8/12/13/14) or ISBN (10/13) only; no issuance/registration check.</span></li>
       <li><code>country_facts</code><span><strong>Country Facts Lookup</strong> — Basic static facts for supported countries: ISO codes, currency and calling code.</span></li>
-      <li><code>business_days</code><span><strong>Business Days Calculator</strong> — Count weekdays between dates or add business days, excluding weekends only (public holidays NOT included; both dates included).</span></li>
+      <li><code>business_days</code><span><strong>Business Days Calculator</strong> — Weekdays only: count or add business days excluding weekends, NOT public holidays.</span></li>
     </ul>
   </article>
 </div>

@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22T04:29:31+09:00",
- "generated_at_label": "2026-12-22 04:29 KST",
+ "generated_at": "2026-12-22T14:12:38+09:00",
+ "generated_at_label": "2026-12-22 14:12 KST",
  "protocol_version": "2025-06-18",
  "capture_method": "Live JSON-RPC POST (initialize, tools/list) captured by scripts/build_snapshot.py",
  "servers": [
@@ -10,10 +10,10 @@
    "endpoint": "https://korea-tools.tlschs10038.workers.dev/mcp",
    "repo": "https://github.com/tlschs10038/korea-tools",
    "homepage": "https://tlschs10038.github.io/calc/",
-   "version": "0.8.1",
+   "version": "0.8.6",
    "server_info": {
     "name": "korea-tools",
-    "version": "0.8.1",
+    "version": "0.8.6",
     "title": "Korea Tools"
    },
    "protocol_version": "2025-06-18",
@@ -27,7 +27,6 @@
      "name": "korea_deadlines",
      "title": "Korea Contest & Grant Deadlines",
      "annotations": {
-      "title": "Korea Contest & Grant Deadlines",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -63,12 +62,12 @@
        },
        "include_rolling": {
         "type": "boolean",
-        "description": "상시 포함 def true(within_days 시 무시)",
+        "description": "상시 포함 (within_days 시 무시)",
         "default": true
        },
        "limit": {
         "type": "integer",
-        "description": "최대 개수 def20 1~50",
+        "description": "최대 개수 1~50",
         "minimum": 1,
         "maximum": 50,
         "default": 20
@@ -85,7 +84,6 @@
      "name": "korea_net_salary",
      "title": "Korea Net Salary Calculator",
      "annotations": {
-      "title": "Korea Net Salary Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -98,19 +96,18 @@
        "monthly_gross_krw": {
         "type": "number",
         "description": "월 세전급여 원",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "dependents": {
         "type": "integer",
-        "description": "본인 포함 부양가족 수 (기본 1)",
+        "description": "본인 포함 부양가족 수",
         "minimum": 1,
         "maximum": 20,
         "default": 1
        },
        "tax_free_meal_krw": {
         "type": "number",
-        "description": "월 비과세 식대 원 0~200000 def0",
+        "description": "월 비과세 식대 원 0~200000",
         "minimum": 0,
         "maximum": 200000,
         "default": 0
@@ -126,7 +123,6 @@
      "name": "korea_income_tax",
      "title": "Korea Income Tax Calculator",
      "annotations": {
-      "title": "Korea Income Tax Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -148,12 +144,11 @@
        "annual_gross_krw": {
         "type": "number",
         "description": "year_end 연간 총급여 원",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "dependents": {
         "type": "integer",
-        "description": "year_end: 본인 포함 부양가족 수 (기본 1)",
+        "description": "year_end: 본인 포함 부양가족 수",
         "minimum": 1,
         "maximum": 20,
         "default": 1
@@ -161,21 +156,18 @@
        "taxable_income_krw": {
         "type": "number",
         "description": "comprehensive 과세표준 원(총수입 아님)",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "tax_credit_krw": {
         "type": "number",
-        "description": "comprehensive 세액공제 합계 원 def0",
+        "description": "comprehensive 세액공제 합계 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "prepaid_tax_krw": {
         "type": "number",
         "description": "기납부세액 원(미입력 시 잔액 null)",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        }
       },
       "required": [
@@ -188,7 +180,6 @@
      "name": "korea_benefit_match",
      "title": "Korea Benefit & Grant Matcher",
      "annotations": {
-      "title": "Korea Benefit & Grant Matcher",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -226,7 +217,7 @@
        },
        "limit": {
         "type": "integer",
-        "description": "최대 개수 def10 1~30",
+        "description": "최대 개수 1~30",
         "minimum": 1,
         "maximum": 30,
         "default": 10
@@ -239,7 +230,6 @@
      "name": "korea_car_tax",
      "title": "Korea Car Tax Calculator",
      "annotations": {
-      "title": "Korea Car Tax Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -255,7 +245,7 @@
          "ice",
          "ev"
         ],
-        "description": "ice=내연기관, ev=전기·수소 (기본 ice)",
+        "description": "ice=내연기관, ev=전기·수소",
         "default": "ice",
         "maxLength": 500
        },
@@ -285,7 +275,6 @@
      "name": "korea_deadline_digest",
      "title": "Korea Deadline Digest (This Week / This Month)",
      "annotations": {
-      "title": "Korea Deadline Digest",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -297,7 +286,7 @@
       "properties": {
        "days": {
         "type": "integer",
-        "description": "기간일수 def30 1~90",
+        "description": "기간일수 1~90",
         "minimum": 1,
         "maximum": 90,
         "default": 30
@@ -309,7 +298,7 @@
        },
        "limit_per_bucket": {
         "type": "integer",
-        "description": "구간별 최대 def5 1~20",
+        "description": "구간별 최대 1~20",
         "minimum": 1,
         "maximum": 20,
         "default": 5
@@ -322,13 +311,12 @@
      "name": "korea_holidays",
      "title": "Korea Public Holidays & Business Days",
      "annotations": {
-      "title": "Korea Public Holidays & Business Days",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Korean public/substitute holidays (공휴일·대체공휴일) 2026-2027, or inclusive business-day count (both dates counted; for D-day/age use korea_date_calc). Ex: {year:2027}",
+     "description": "Korean public/substitute holidays (공휴일·대체공휴일) 2026-2027, or business-day count excluding Korean holidays (한국 공휴일 제외 영업일 계산, both dates counted; D-day/age: korea_date_calc). Ex: {year:2027}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -366,7 +354,6 @@
      "name": "korea_vat",
      "title": "Korea VAT Calculator",
      "annotations": {
-      "title": "Korea VAT Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -379,8 +366,7 @@
        "amount_krw": {
         "type": "number",
         "description": "금액 원",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "amount_type": {
         "type": "string",
@@ -388,7 +374,7 @@
          "supply",
          "total"
         ],
-        "description": "supply=공급가|total=합계역산 def supply",
+        "description": "supply=공급가|total=합계역산",
         "default": "supply",
         "maxLength": 500
        }
@@ -403,7 +389,6 @@
      "name": "korea_property_tax",
      "title": "Korea Property Tax Calculator (2026)",
      "annotations": {
-      "title": "Korea Property Tax Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -416,24 +401,22 @@
        "official_price_krw": {
         "type": "number",
         "description": "공시가격 원(시세 아님)",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "single_home": {
         "type": "boolean",
-        "description": "1세대1주택 def false",
+        "description": "1세대1주택",
         "default": false
        },
        "urban_area": {
         "type": "boolean",
-        "description": "도시지역분 def true",
+        "description": "도시지역분",
         "default": true
        },
        "prev_official_price_krw": {
         "type": "number",
         "description": "전년 공시가격 원(상한 반영)",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        }
       },
       "required": [
@@ -446,7 +429,6 @@
      "name": "korea_acquisition_tax",
      "title": "Korea Housing Acquisition Tax Calculator",
      "annotations": {
-      "title": "Korea Housing Acquisition Tax Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -459,29 +441,28 @@
        "acquisition_price_krw": {
         "type": "number",
         "description": "취득가액 원",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "homes_after": {
         "type": "integer",
-        "description": "취득 후 주택수 def1",
+        "description": "취득 후 주택수",
         "minimum": 1,
         "maximum": 20,
         "default": 1
        },
        "regulated_area": {
         "type": "boolean",
-        "description": "조정대상지역 def false",
+        "description": "조정대상지역",
         "default": false
        },
        "area_over_85_sqm": {
         "type": "boolean",
-        "description": "전용85㎡초과 def false",
+        "description": "전용85㎡초과",
         "default": false
        },
        "corporation": {
         "type": "boolean",
-        "description": "법인취득 def false",
+        "description": "법인취득",
         "default": false
        }
       },
@@ -495,7 +476,6 @@
      "name": "korea_unemployment",
      "title": "Korea Unemployment Benefit Calculator (2026)",
      "annotations": {
-      "title": "Korea Unemployment Benefit Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -508,26 +488,25 @@
        "monthly_wage_krw": {
         "type": "number",
         "description": "퇴직전 3개월 월평균 세전임금 원",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "daily_hours": {
         "type": "number",
-        "description": "1일 소정근로시간 1~8 def8",
+        "description": "1일 소정근로시간 1~8",
         "minimum": 1,
         "maximum": 8,
         "default": 8
        },
        "age": {
         "type": "integer",
-        "description": "만 나이 def30",
+        "description": "만 나이",
         "minimum": 15,
         "maximum": 100,
         "default": 30
        },
        "insured_years": {
         "type": "number",
-        "description": "피보험기간 년 def0",
+        "description": "피보험기간 년",
         "minimum": 0,
         "maximum": 60,
         "default": 0
@@ -543,7 +522,6 @@
      "name": "korea_minimum_wage",
      "title": "Korea Minimum Wage & Weekly Holiday Pay",
      "annotations": {
-      "title": "Korea Minimum Wage & Weekly Holiday Pay",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -562,12 +540,11 @@
        "hourly_wage_krw": {
         "type": "number",
         "description": "시급 원(미입력 시 최저임금)",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "weekly_hours": {
         "type": "number",
-        "description": "주 소정근로시간 0~52 def40",
+        "description": "주 소정근로시간 0~52",
         "minimum": 0,
         "maximum": 52,
         "default": 40
@@ -580,7 +557,6 @@
      "name": "korea_severance",
      "title": "Korea Severance Pay Calculator",
      "annotations": {
-      "title": "Korea Severance Pay Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -603,14 +579,12 @@
        "monthly_salary_krw": {
         "type": "number",
         "description": "월급여 원(세전)",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "annual_bonus_krw": {
         "type": "number",
-        "description": "연 상여금 원 def0",
+        "description": "연 상여금 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        }
       },
@@ -626,7 +600,6 @@
      "name": "korea_annual_leave",
      "title": "Korea Annual Leave Calculator",
      "annotations": {
-      "title": "Korea Annual Leave Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -644,7 +617,7 @@
        },
        "attendance_rate_percent": {
         "type": "number",
-        "description": "직전 1년 출근율 % def100",
+        "description": "직전 1년 출근율 %",
         "minimum": 0,
         "maximum": 100,
         "default": 100
@@ -658,8 +631,7 @@
        "monthly_ordinary_wage_krw": {
         "type": "number",
         "description": "월 통상임금 원(수당 계산 시)",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "unused_days": {
         "type": "number",
@@ -669,7 +641,7 @@
        },
        "daily_hours": {
         "type": "number",
-        "description": "1일 소정근로시간 def8",
+        "description": "1일 소정근로시간",
         "minimum": 1,
         "maximum": 12,
         "default": 8
@@ -685,7 +657,6 @@
      "name": "korea_loan",
      "title": "Korea Loan Repayment Calculator",
      "annotations": {
-      "title": "Korea Loan Repayment Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -698,8 +669,7 @@
        "principal_krw": {
         "type": "number",
         "description": "대출원금 원",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "annual_rate_percent": {
         "type": "number",
@@ -720,7 +690,7 @@
          "principal",
          "bullet"
         ],
-        "description": "equal=원리금균등|principal=원금균등|bullet=만기일시 def equal",
+        "description": "equal=원리금균등|principal=원금균등|bullet=만기일시",
         "default": "equal",
         "maxLength": 500
        }
@@ -737,7 +707,6 @@
      "name": "korea_savings",
      "title": "Korea Deposit & Installment Savings Calculator",
      "annotations": {
-      "title": "Korea Deposit & Installment Savings Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -753,15 +722,14 @@
          "deposit",
          "installment"
         ],
-        "description": "deposit=예금|installment=적금 def deposit",
+        "description": "deposit=예금|installment=적금",
         "default": "deposit",
         "maxLength": 500
        },
        "amount_krw": {
         "type": "number",
         "description": "예금 예치금/적금 월납입액 원",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "months": {
         "type": "integer",
@@ -777,12 +745,12 @@
        },
        "compound": {
         "type": "boolean",
-        "description": "월복리 def false(단리)",
+        "description": "월복리 (단리)",
         "default": false
        },
        "taxable": {
         "type": "boolean",
-        "description": "이자소득세 15.4% 적용 def true",
+        "description": "이자소득세 15.4% 적용",
         "default": true
        }
       },
@@ -798,7 +766,6 @@
      "name": "korea_rent_conversion",
      "title": "Korea Jeonse-Monthly Rent Conversion Calculator",
      "annotations": {
-      "title": "Korea Jeonse-Monthly Rent Conversion Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -811,21 +778,18 @@
        "deposit_krw": {
         "type": "number",
         "description": "전세보증금 원",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "keep_deposit_krw": {
         "type": "number",
-        "description": "전환 후 남길 보증금 원 def0",
+        "description": "전환 후 남길 보증금 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "monthly_rent_krw": {
         "type": "number",
-        "description": "월세 원(전세 환산 시) def0",
+        "description": "월세 원(전세 환산 시)",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "conversion_rate_percent": {
@@ -836,7 +800,7 @@
        },
        "base_rate_percent": {
         "type": "number",
-        "description": "한국은행 기준금리 % def3.25(2026-11-26 기준)",
+        "description": "한국은행 기준금리 % (2026-11-26 기준)",
         "minimum": 0,
         "maximum": 20,
         "default": 3.25
@@ -852,7 +816,6 @@
      "name": "korea_brokerage",
      "title": "Korea Real Estate Brokerage Fee Calculator",
      "annotations": {
-      "title": "Korea Real Estate Brokerage Fee Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -868,7 +831,7 @@
          "sale",
          "lease"
         ],
-        "description": "sale=매매|lease=임대차 def sale",
+        "description": "sale=매매|lease=임대차",
         "default": "sale",
         "maxLength": 500
        },
@@ -876,21 +839,18 @@
         "type": "number",
         "description": "매매가 원(sale)",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "deposit_krw": {
         "type": "number",
         "description": "보증금 원(lease)",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "monthly_rent_krw": {
         "type": "number",
-        "description": "월세 원(lease) def0",
+        "description": "월세 원(lease)",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "agreed_rate_percent": {
@@ -901,7 +861,7 @@
        },
        "include_vat": {
         "type": "boolean",
-        "description": "부가세 10% 포함 def true",
+        "description": "부가세 10% 포함",
         "default": true
        }
       },
@@ -912,7 +872,6 @@
      "name": "korea_marriage_tax_credit",
      "title": "Korea Marriage Tax Credit Calculator",
      "annotations": {
-      "title": "Korea Marriage Tax Credit Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -930,16 +889,14 @@
        },
        "self_determined_tax_krw": {
         "type": "number",
-        "description": "본인 공제 전 결정세액 원 def0",
+        "description": "본인 공제 전 결정세액 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "spouse_determined_tax_krw": {
         "type": "number",
-        "description": "배우자 공제 전 결정세액 원 def0",
+        "description": "배우자 공제 전 결정세액 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "already_used": {
@@ -950,7 +907,7 @@
          "spouse",
          "both"
         ],
-        "description": "생애 1회 기사용 여부 def none",
+        "description": "생애 1회 기사용 여부",
         "default": "none",
         "maxLength": 500
        }
@@ -965,7 +922,6 @@
      "name": "korea_capital_gains_tax",
      "title": "Korea Capital Gains Tax Calculator (Simplified)",
      "annotations": {
-      "title": "Korea Capital Gains Tax Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -978,20 +934,17 @@
        "sale_price_krw": {
         "type": "number",
         "description": "양도가액 원",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "acquisition_price_krw": {
         "type": "number",
         "description": "취득가액 원",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "expenses_krw": {
         "type": "number",
-        "description": "필요경비 원 def0",
+        "description": "필요경비 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "holding_years": {
@@ -1009,14 +962,14 @@
        },
        "houses": {
         "type": "integer",
-        "description": "세대 주택수 def1",
+        "description": "세대 주택수",
         "minimum": 1,
         "maximum": 20,
         "default": 1
        },
        "regulated_area_at_sale": {
         "type": "boolean",
-        "description": "양도 시 조정대상지역 def false",
+        "description": "양도 시 조정대상지역",
         "default": false
        },
        "regulated_area_at_acquisition": {
@@ -1037,7 +990,6 @@
      "name": "korea_social_insurance",
      "title": "Korea Social Insurance Premiums Calculator",
      "annotations": {
-      "title": "Korea Social Insurance Premiums Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -1050,8 +1002,7 @@
        "monthly_pay_krw": {
         "type": "number",
         "description": "월 보수 원",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "year": {
         "type": "integer",
@@ -1067,7 +1018,7 @@
          "from_150_to_1000",
          "over_1000"
         ],
-        "description": "사업장 규모(고용안정 요율) def under_150",
+        "description": "사업장 규모(고용안정 요율)",
         "default": "under_150",
         "maxLength": 500
        }
@@ -1082,7 +1033,6 @@
      "name": "korea_year_end_settlement",
      "title": "Korea Year-End Tax Settlement Calculator (Detailed Simplified)",
      "annotations": {
-      "title": "Korea Year-End Tax Settlement Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -1095,12 +1045,11 @@
        "annual_gross_krw": {
         "type": "number",
         "description": "연간 총급여 원",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "dependents": {
         "type": "integer",
-        "description": "본인 포함 부양가족 수 def1",
+        "description": "본인 포함 부양가족 수",
         "minimum": 1,
         "maximum": 20,
         "default": 1
@@ -1115,44 +1064,37 @@
        "credit_card_krw": {
         "type": "number",
         "description": "신용카드 사용액 원 def0",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "debit_card_cash_krw": {
         "type": "number",
         "description": "체크카드·현금영수증 원 def0",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "traditional_market_krw": {
         "type": "number",
         "description": "전통시장 사용액 원 def0",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "public_transit_krw": {
         "type": "number",
         "description": "대중교통 사용액 원 def0",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "pension_savings_krw": {
         "type": "number",
         "description": "연금저축 납입액 원 def0",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "irp_krw": {
         "type": "number",
         "description": "IRP 납입액 원 def0",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "monthly_rent_krw": {
         "type": "number",
         "description": "월세 원 def0",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "rent_months": {
         "type": "integer",
@@ -1163,19 +1105,17 @@
        "housing_subscription_krw": {
         "type": "number",
         "description": "주택청약저축 납입액 원 def0",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "homeless_householder": {
         "type": "boolean",
-        "description": "무주택 세대주 요건 충족 가정 def false",
+        "description": "무주택 세대주 요건 충족 가정",
         "default": false
        },
        "prepaid_tax_krw": {
         "type": "number",
         "description": "기납부세액 원(미입력 시 잔액 null)",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        }
       },
       "required": [
@@ -1188,7 +1128,6 @@
      "name": "korea_lease_safety",
      "title": "Korea Jeonse Lease Safety Check (Simplified)",
      "annotations": {
-      "title": "Korea Jeonse Lease Safety Check",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -1201,27 +1140,23 @@
        "deposit_krw": {
         "type": "number",
         "description": "전세보증금 원",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "senior_claim_krw": {
         "type": "number",
-        "description": "선순위 채권최고액 원 def0",
+        "description": "선순위 채권최고액 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "market_price_krw": {
         "type": "number",
         "description": "매매가/시세 원",
-        "minimum": 1,
-        "maximum": 1000000000000000
+        "minimum": 1
        },
        "official_price_krw": {
         "type": "number",
-        "description": "공시가격 원(비아파트 126% 판정) def0",
+        "description": "공시가격 원(비아파트 126% 판정)",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "housing_type": {
@@ -1230,13 +1165,13 @@
          "apartment",
          "non_apartment"
         ],
-        "description": "apartment=아파트|non_apartment=비아파트 def apartment",
+        "description": "apartment=아파트|non_apartment=비아파트",
         "default": "apartment",
         "maxLength": 500
        },
        "capital_region": {
         "type": "boolean",
-        "description": "수도권 여부 def true",
+        "description": "수도권 여부",
         "default": true
        },
        "region": {
@@ -1247,7 +1182,7 @@
          "city",
          "etc"
         ],
-        "description": "최우선변제 지역 구분 def seoul",
+        "description": "최우선변제 지역 구분",
         "default": "seoul",
         "maxLength": 500
        }
@@ -1263,7 +1198,6 @@
      "name": "korea_grad_pay",
      "title": "Korea Graduate Student Pay Calculator (Simplified)",
      "annotations": {
-      "title": "Korea Graduate Student Pay Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -1275,35 +1209,32 @@
       "properties": {
        "monthly_work_krw": {
         "type": "number",
-        "description": "월 근로소득 원 def0",
+        "description": "월 근로소득 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "monthly_other_krw": {
         "type": "number",
-        "description": "월 기타소득(8.8% 원천징수) 원 def0",
+        "description": "월 기타소득(8.8% 원천징수) 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "monthly_exempt_scholarship_krw": {
         "type": "number",
-        "description": "월 비과세 장학금 원 def0",
+        "description": "월 비과세 장학금 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "dependents": {
         "type": "integer",
-        "description": "본인 포함 부양가족 수 def1",
+        "description": "본인 포함 부양가족 수",
         "minimum": 1,
         "maximum": 20,
         "default": 1
        },
        "employment_insurance": {
         "type": "boolean",
-        "description": "고용보험 가입 def true",
+        "description": "고용보험 가입",
         "default": true
        },
        "household": {
@@ -1313,13 +1244,13 @@
          "single_earner",
          "dual"
         ],
-        "description": "근로장려금 가구 유형 def single",
+        "description": "근로장려금 가구 유형",
         "default": "single",
         "maxLength": 500
        },
        "assets_under_240m_krw": {
         "type": "boolean",
-        "description": "재산 2.4억 미만 가정 def true",
+        "description": "재산 2.4억 미만 가정",
         "default": true
        }
       },
@@ -1330,7 +1261,6 @@
      "name": "korea_gift_tax",
      "title": "Korea Gift Tax Calculator",
      "annotations": {
-      "title": "Korea Gift Tax Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -1343,8 +1273,7 @@
        "gift_amount_krw": {
         "type": "number",
         "description": "이번 증여재산가액 원",
-        "minimum": 0,
-        "maximum": 1000000000000000
+        "minimum": 0
        },
        "relation": {
         "type": "string",
@@ -1360,48 +1289,46 @@
        },
        "minor": {
         "type": "boolean",
-        "description": "수증자 미성년 def false",
+        "description": "수증자 미성년",
         "default": false
        },
        "skip_generation": {
         "type": "boolean",
-        "description": "세대생략 증여 def false",
+        "description": "세대생략 증여",
         "default": false
        },
        "parent_deceased": {
         "type": "boolean",
-        "description": "부모 사망 대습(할증 제외) def false",
+        "description": "부모 사망 대습(할증 제외)",
         "default": false
        },
        "prior_gift_krw": {
         "type": "number",
-        "description": "10년 내 동일인 사전증여 합산액 원 def0",
+        "description": "10년 내 동일인 사전증여 합산액 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "prior_deduction_krw": {
         "type": "number",
-        "description": "이미 공제받은 증여재산공제 원 def0",
+        "description": "이미 공제받은 증여재산공제 원",
         "minimum": 0,
-        "maximum": 1000000000000000,
         "default": 0
        },
        "marriage_gift": {
         "type": "boolean",
-        "description": "혼인·출산 공제(직계존속만) def false",
+        "description": "혼인·출산 공제(직계존속만)",
         "default": false
        },
        "marriage_used_krw": {
         "type": "number",
-        "description": "이미 사용한 혼인·출산 공제 원 def0",
+        "description": "이미 사용한 혼인·출산 공제 원",
         "minimum": 0,
         "maximum": 100000000,
         "default": 0
        },
        "filed": {
         "type": "boolean",
-        "description": "기한 내 신고(3% 공제) def true",
+        "description": "기한 내 신고(3% 공제)",
         "default": true
        }
       },
@@ -1416,7 +1343,6 @@
      "name": "korea_date_calc",
      "title": "Korea Age, D-Day & Business Day Calculator",
      "annotations": {
-      "title": "Korea Age, D-Day & Business Day Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -1985,10 +1911,10 @@
    "endpoint": "https://global-format-tools.tlschs10038.workers.dev/mcp",
    "repo": null,
    "homepage": "https://tlschs10038.github.io/tools/",
-   "version": "0.1.7",
+   "version": "0.1.12",
    "server_info": {
     "name": "global-format-tools",
-    "version": "0.1.7",
+    "version": "0.1.12",
     "title": "Global Format Tools"
    },
    "protocol_version": "2025-06-18",
@@ -2002,13 +1928,12 @@
      "name": "iban_format_validate",
      "title": "IBAN Format Validator",
      "annotations": {
-      "title": "IBAN Format Validator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Validate IBAN format, country length and mod-97 checksum only; does not verify account existence or ownership. Input is not stored and response is masked. Ex: {iban:\"DE89370400440532013000\"}",
+     "description": "IBAN format, country length and mod-97 checksum only; no account existence/ownership check. Not stored; masked. Ex: {iban:\"DE89370400440532013000\"}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -2028,13 +1953,12 @@
      "name": "phone_format_validate",
      "title": "Phone E.164 Format Validator",
      "annotations": {
-      "title": "Phone E.164 Format Validator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Convert national numbers to E.164 first (drop the leading 0, prepend +country code). Validate international phone number E.164 shape and recognize calling code only; does not verify assignment or reachability. Input is not stored and response is masked. Ex: {phone:\"+15550100123\"} (fictional example number)",
+     "description": "E.164 phone shape and calling code only; no assignment/reachability check. Convert national numbers first (drop leading 0, prepend +code). Not stored; masked. Ex: {phone:\"+15550100123\"} (fictional)",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -2054,20 +1978,19 @@
      "name": "postal_format_validate",
      "title": "Postal Code Format Validator",
      "annotations": {
-      "title": "Postal Code Format Validator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Validate postal code pattern for supported countries only; does not verify an address exists. Ex: {country_code:\"US\",postal_code:\"94105\"}",
+     "description": "Postal code pattern for supported countries only; no address existence check. Ex: {country_code:\"US\",postal_code:\"94105\"}",
      "inputSchema": {
       "type": "object",
       "properties": {
        "country_code": {
         "type": "string",
-        "maxLength": 3,
-        "description": "ISO alpha-2 (alpha-3 accepted)"
+        "maxLength": 40,
+        "description": "ISO alpha-2 (alpha-3 or exact country name accepted)"
        },
        "postal_code": {
         "type": "string",
@@ -2086,13 +2009,12 @@
      "name": "email_format_validate",
      "title": "Email Format Validator",
      "annotations": {
-      "title": "Email Format Validator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Validate email address syntax only; does not verify mailbox/domain existence or deliverability. Input is not stored. Ex: {email:\"name@example.com\"}",
+     "description": "Email syntax only; no mailbox/domain/deliverability check. Not stored. Ex: {email:\"name@example.com\"}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -2112,13 +2034,12 @@
      "name": "identifier_checksum_validate",
      "title": "Identifier Checksum Validator",
      "annotations": {
-      "title": "Identifier Checksum Validator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Validate format/checksum for ISIN, LEI, GTIN (8/12/13/14) or ISBN (10/13) only; does not verify issuance or registration. Ex: {kind:\"isin\",value:\"US0378331005\"}",
+     "description": "Format/checksum for ISIN, LEI, GTIN (8/12/13/14) or ISBN (10/13) only; no issuance/registration check. Ex: {kind:\"isin\",value:\"US0378331005\"}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -2149,7 +2070,6 @@
      "name": "country_facts",
      "title": "Country Facts Lookup",
      "annotations": {
-      "title": "Country Facts Lookup",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -2161,8 +2081,8 @@
       "properties": {
        "country_code": {
         "type": "string",
-        "maxLength": 3,
-        "description": "ISO alpha-2 (alpha-3 accepted)"
+        "maxLength": 40,
+        "description": "ISO alpha-2 (alpha-3 or exact country name accepted)"
        }
       },
       "required": [
@@ -2175,13 +2095,12 @@
      "name": "business_days",
      "title": "Business Days Calculator",
      "annotations": {
-      "title": "Business Days Calculator",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": false
      },
-     "description": "Count weekdays between dates or add business days, excluding weekends only (public holidays NOT included; both dates included). For Korean public holidays use Korea Tools korea_holidays. Ex: {start_date:\"2026-12-21\",end_date:\"2026-12-31\"}",
+     "description": "Weekdays only: count or add business days excluding weekends, NOT public holidays. For Korean holidays use Korea Tools korea_holidays instead. Both dates included. Ex: {start_date:\"2026-12-21\",end_date:\"2026-12-31\"}",
      "inputSchema": {
       "type": "object",
       "properties": {

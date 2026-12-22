@@ -48,7 +48,7 @@ with sync_playwright() as p:
     check(page.locator("#tool-list .tool-item").count() == 26, "Korea Tools list = 26", str(page.locator("#tool-list .tool-item").count()))
     check(page.locator("#catalog .catalog-list li").count() == 33, "catalog list = 33", str(page.locator("#catalog .catalog-list li").count()))
     srv_text = page.locator("#server-card").inner_text() if page.locator("#server-card").count() else ""
-    check("v0.8.1" in srv_text, "server card shows v0.8.1", srv_text[:120])
+    check("v0.8.6" in srv_text, "server card shows v0.8.6", srv_text[:120])
     cors_line = page.locator("#server-cors-line").inner_text()
     check("allowed" in cors_line.lower() or "live" in cors_line.lower(), "CORS line says browser calls allowed", cors_line)
 
@@ -99,14 +99,14 @@ with sync_playwright() as p:
     page.wait_for_function("() => { const t = document.getElementById('probe-result').textContent; return t.includes('Live: initialize') || t.includes('Blocked'); }", timeout=20000)
     probe = page.locator("#probe-result").inner_text()
     print("  probe:", probe)
-    check("Live: initialize returned" in probe and "0.8.1" in probe, "probe returns Live initialize 0.8.1", probe)
+    check("Live: initialize returned" in probe and "0.8.6" in probe, "probe returns Live initialize 0.8.6", probe)
 
     # Global Format Tools: run country_facts
     page.locator('#server-tabs .seg-btn[data-server="global-format-tools"]').click()
     page.wait_for_timeout(350)
     check(page.locator("#tool-list .tool-item").count() == 7, "Global Format Tools list = 7", str(page.locator("#tool-list .tool-item").count()))
     v = page.locator("#server-version").inner_text()
-    check("0.1.7" in v, "Global server version 0.1.7", v)
+    check("0.1.12" in v, "Global server version 0.1.12", v)
     page.locator('#tool-list [data-tool="country_facts"]').click()
     page.wait_for_timeout(250)
     page.locator("#preset-chips .preset-chip").first.click()
