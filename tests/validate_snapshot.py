@@ -2,12 +2,12 @@
 """Validate tools-snapshot.json and run every curated sample against the live servers.
 
 Checks:
-  1. Snapshot structure: 2 servers, 26 + 7 tools, unique names, inputSchema shape, CORS probe fields.
+  1. Snapshot structure: 2 servers, 26 + 7 tools, unique names, inputSchema + outputSchema shape, CORS probe fields.
   2. Samples: every tool has >=1 sample; each sample only uses schema properties, satisfies required,
      types, enums and numeric/string bounds.
   3. Live: initialize + tools/list match the snapshot (version, tool names).
-  4. Live: tools/call for every sample returns a JSON-RPC result (no error), with receipt + source_page
-     on Korea Tools successful results.
+  4. Live: tools/call for every sample returns a JSON-RPC result (no error) with structuredContent, and receipt +
+     source_page on Korea Tools successful results.
 """
 from __future__ import annotations
 
@@ -132,6 +132,9 @@ def main() -> int:
             schema = t.get("inputSchema") or {}
             ok(schema.get("type") == "object", f"{t['name']}: inputSchema.type != object")
             ok(isinstance(schema.get("properties", {}), dict), f"{t['name']}: properties not object")
+            out_schema = t.get("outputSchema") or {}
+            ok(out_schema.get("type") == "object" and isinstance(out_schema.get("properties", {}), dict),
+               f"{t['name']}: outputSchema missing or not an object schema")
             ok(t["name"] in samples and len(samples[t["name"]]) >= 1, f"{t['name']}: no sample inputs")
             for smp in samples.get(t["name"], []):
                 ok(bool(smp.get("label")) and isinstance(smp.get("arguments"), dict), f"{t['name']}: malformed sample")
@@ -184,6 +187,7 @@ def main() -> int:
                     live_calls["isError"] += 1
                     failures.append(f"{t['name']} [{label}]: isError true")
                     print(f"  FAIL {t['name']} [{label}]: isError true")
+                ok(isinstance(result.get("structuredContent"), dict), f"{t['name']} [{label}]: structuredContent missing")
                 payload = result.get("structuredContent")
                 if payload is None and content:
                     try:
