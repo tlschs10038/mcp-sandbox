@@ -357,6 +357,7 @@
     renderPresets(tool);
     renderForm(tool);
     $("schema-view").innerHTML = highlightJson(tool.inputSchema || {});
+    $("output-schema-view").innerHTML = highlightJson(tool.outputSchema || {});
     setEditorMode("form");
     setRespTab("pretty");
     renderInitialResponse();
@@ -396,6 +397,10 @@
     var req = (tool.inputSchema && tool.inputSchema.required) || [];
     add(keys.length + (keys.length === 1 ? " field" : " fields"));
     if (req.length) add(req.length + " required");
+    if (tool.outputSchema && tool.outputSchema.properties) {
+      var outCount = Object.keys(tool.outputSchema.properties).length;
+      add(outCount + " output" + (outCount === 1 ? " field" : " fields"), "accent");
+    }
   }
 
   function defaultFor(prop, key) {
@@ -1158,12 +1163,40 @@
         rows.push(["source_page", '<a href="' + esc(payload.source_page) + '" target="_blank" rel="noopener">' + esc(payload.source_page) + "</a>"]);
       }
       if (payload.status != null) {
-        var toneValid = payload.valid_format === false || /invalid|error/i.test(String(payload.status)) ? "warn" : "ok";
-        rows.push(["status", '<span class="chip" data-tone="' + toneValid + '">' + esc(String(payload.status)) + "</span>"]);
-      } else if (typeof payload.valid_format === "boolean") {
-        rows.push(["valid_format", '<span class="chip" data-tone="' + (payload.valid_format ? "ok" : "warn") + '">' + payload.valid_format + "</span>"]);
+        var st = String(payload.status);
+        var notJudged = st === "unsupported_country" || st === "not_applicable";
+        var toneValid = payload.valid_format === false || notJudged || /invalid|error/i.test(st) ? "warn" : "ok";
+        rows.push(["status", '<span class="chip" data-tone="' + toneValid + '">' + esc(st) + "</span>"]);
+      }
+      if (Object.prototype.hasOwnProperty.call(payload, "valid_format")) {
+        var vf = payload.valid_format;
+        if (vf === true) {
+          rows.push(["valid_format", '<span class="chip" data-tone="ok">true</span>']);
+        } else if (vf === false) {
+          rows.push(["valid_format", '<span class="chip" data-tone="warn">false</span> — the input does not match the format']);
+        } else {
+          rows.push(["valid_format", '<span class="chip" data-tone="warn">null</span> — not judged (do not report this input as invalid)']);
+        }
       }
       if (payload.masked != null) rows.push(["masked", "<code>" + esc(String(payload.masked)) + "</code>"]);
+      if (tool && tool.outputSchema) {
+        var check = checkOutputSchema(payload, tool.outputSchema);
+        var detail;
+        var tone;
+        if (check.ok) {
+          tone = "ok";
+          detail = "<span class=\"chip\" data-tone=\"ok\">structuredContent matches</span> · " +
+            (check.requiredCount ? check.requiredCount + "/" + check.requiredCount + " required present · " : "") +
+            check.typed + "/" + check.checked + " typed fields match";
+        } else {
+          tone = "warn";
+          var bits = [];
+          if (check.missing.length) bits.push("missing " + check.missing.map(function (k) { return "<code>" + esc(k) + "</code>"; }).join(", "));
+          if (check.mismatch.length) bits.push("type mismatch " + check.mismatch.map(function (m) { return "<code>" + esc(m.key) + "</code> (" + esc(m.type) + ")"; }).join(", "));
+          detail = '<span class="chip" data-tone="warn">structuredContent mismatch</span> — ' + bits.join(" · ");
+        }
+        rows.push(["outputSchema", detail]);
+      }
     }
     if (isError) rows.unshift(["isError", '<span class="chip" data-tone="warn">true — the tool reported an error; see the response below</span>']);
     if (!rows.length) {
@@ -1173,6 +1206,55 @@
     wrap.innerHTML = '<dl class="summary-box">' + rows.map(function (r) {
       return '<div class="summary-row"><dt>' + esc(r[0]) + "</dt><dd>" + r[1] + "</dd></div>";
     }).join("") + "</dl>";
+  }
+
+  /* Lightweight check of structuredContent against a tool's outputSchema:
+   * top-level type=object, required keys present, declared property types match. */
+  function schemaTypeOk(value, type) {
+    var types = Array.isArray(type) ? type : [type];
+    for (var i = 0; i < types.length; i++) {
+      var t = types[i];
+      if (t === "null" && value === null) return true;
+      if (t === "string" && typeof value === "string") return true;
+      if (t === "number" && typeof value === "number" && isFinite(value)) return true;
+      if (t === "integer" && typeof value === "number" && Math.floor(value) === value) return true;
+      if (t === "boolean" && typeof value === "boolean") return true;
+      if (t === "array" && Array.isArray(value)) return true;
+      if (t === "object" && value !== null && typeof value === "object" && !Array.isArray(value)) return true;
+      if (Array.isArray(t)) {
+        if (schemaTypeOk(value, t)) return true;
+      }
+    }
+    return false;
+  }
+
+  function checkOutputSchema(payload, schema) {
+    var out = { ok: true, checked: 0, typed: 0, requiredCount: 0, missing: [], mismatch: [] };
+    if (!schema || typeof schema !== "object") return out;
+    if (schema.type && !schemaTypeOk(payload, schema.type)) {
+      out.ok = false;
+      out.mismatch.push({ key: "(root)", type: JSON.stringify(schema.type) });
+      return out;
+    }
+    var required = Array.isArray(schema.required) ? schema.required : [];
+    out.requiredCount = required.length;
+    required.forEach(function (key) {
+      if (!(key in payload) || payload[key] === undefined) out.missing.push(key);
+    });
+    var props = (schema.properties && typeof schema.properties === "object") ? schema.properties : {};
+    Object.keys(props).forEach(function (key) {
+      if (!(key in payload) || payload[key] === undefined) return;
+      var spec = props[key] || {};
+      if (!spec.type) return;
+      out.checked += 1;
+      if (schemaTypeOk(payload[key], spec.type)) out.typed += 1;
+      else {
+        out.ok = false;
+        out.mismatch.push({ key: key, type: JSON.stringify(spec.type) });
+      }
+    });
+    if (out.missing.length) out.ok = false;
+    return out;
   }
 
   function renderRawTab(r) {
