@@ -48,6 +48,7 @@ def request(method: str, url: str, body: dict | None = None, headers: dict | Non
     data = json.dumps(body).encode("utf-8") if body is not None else None
     req = urllib.request.Request(url, data=data, method=method)
     req.add_header("User-Agent", "mcp-sandbox-snapshot/1.0 (https://tlschs10038.github.io/mcp-sandbox/)")
+    req.add_header("x-self-test", "1")  # our own snapshot probes are not demand
     for k, v in (headers or {}).items():
         req.add_header(k, v)
     if body is not None:

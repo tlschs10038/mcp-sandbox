@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-23T14:17:14+09:00",
- "generated_at_label": "2026-12-23 14:17 KST",
+ "generated_at": "2026-12-24T14:14:44+09:00",
+ "generated_at_label": "2026-12-24 14:14 KST",
  "protocol_version": "2025-06-18",
  "capture_method": "Live JSON-RPC POST (initialize, tools/list) captured by scripts/build_snapshot.py",
  "servers": [
@@ -10,14 +10,14 @@
    "endpoint": "https://korea-tools.tlschs10038.workers.dev/mcp",
    "repo": "https://github.com/tlschs10038/korea-tools",
    "homepage": "https://tlschs10038.github.io/calc/",
-   "version": "0.8.10",
+   "version": "0.8.16",
    "server_info": {
     "name": "korea-tools",
-    "version": "0.8.10",
+    "version": "0.8.16",
     "title": "Korea Tools"
    },
    "protocol_version": "2025-06-18",
-   "instructions": "Free South Korea (한국) calculators/data for AI agents — no auth, API key, signup or payment; call tools directly. Tool map: deadlines/support=korea_deadlines(list; category comma=OR, keyword space=AND, |=OR), korea_deadline_digest(briefing), korea_benefit_match(profile candidates, not eligibility); pay/labor=korea_net_salary, korea_social_insurance, korea_minimum_wage, korea_unemployment, korea_severance, korea_annual_leave, korea_grad_pay; tax=korea_income_tax, korea_year_end_settlement, korea_vat, korea_property_tax, korea_acquisition_tax, korea_capital_gains_tax, korea_gift_tax, korea_marriage_tax_credit; housing/money=korea_lease_safety, korea_rent_conversion, korea_brokerage, korea_loan, korea_savings; dates/other=korea_holidays, korea_date_calc, korea_car_tax. Compare/batch: send up to 5 tools/call requests in one JSON-RPC batch array (distinct ids) instead of sequential calls, e.g. same loan under 3 repayment types. Amounts KRW; dates Asia/Seoul. Estimates only — verify at note/source_page before filing/applying/paying; unofficial, not legal/tax advice. structuredContent is the full result (outputSchema lists core fields); content text is the full JSON for small results and a compact summary for large ones. Results carry receipt {id, as_of}: cite tool+as_of+id+source_page as a footnote. Do not send personal info (names, resident/business/account numbers); inputs not stored (only tool/method, ok/error, coarse client class counted). Companion Global Format Tools (IBAN/phone/postal/email/checksum, country facts): https://global-format-tools.tlschs10038.workers.dev/mcp. Corrections: https://github.com/tlschs10038/korea-tools/issues (public; no personal info). Limits: POST body ≤16384 bytes, batch ≤5 requests, stateless (no session/SSE; GET /mcp → 405). Most calculators use fixed 2026 rates (basis_year in result); if the current year differs the result carries a stale-basis warning — do not present it as a current-year figure without checking official rates.",
+   "instructions": "Free South Korea (한국) calculators/data for AI agents — no auth, API key, signup or payment; call tools directly. Tool map: deadlines/support=korea_deadlines(list; category comma=OR, keyword space=AND, |=OR), korea_deadline_digest(briefing), korea_benefit_match(profile candidates, not eligibility); pay/labor=korea_net_salary, korea_social_insurance, korea_minimum_wage, korea_unemployment, korea_severance, korea_annual_leave, korea_grad_pay; tax=korea_income_tax, korea_year_end_settlement, korea_vat, korea_property_tax, korea_acquisition_tax, korea_capital_gains_tax, korea_gift_tax, korea_marriage_tax_credit; housing/money=korea_lease_safety, korea_rent_conversion, korea_brokerage, korea_loan, korea_savings; dates/other=korea_holidays, korea_date_calc, korea_car_tax. Compare/batch: send up to 5 tools/call requests in one JSON-RPC batch array (distinct ids) instead of sequential calls, e.g. same loan under 3 repayment types. Amounts KRW; dates Asia/Seoul. Estimates only — verify at note/source_page before filing/applying/paying; unofficial, not legal/tax advice. structuredContent is the full result (outputSchema lists core fields); content text is the full JSON for small results and a compact summary for large ones. Results carry receipt {id, as_of}: cite tool+as_of+id+source_page as a footnote. Every result also carries human_page: share that link with the human user so they can open the original page and verify or recalculate themselves; do not fetch or open human_page yourself. Do not send personal info (names, resident/business/account numbers); inputs not stored (only tool/method, ok/error, coarse client class counted). Companion Global Format Tools (IBAN/phone/postal/email/checksum, country facts): https://global-format-tools.tlschs10038.workers.dev/mcp. Corrections: https://github.com/tlschs10038/korea-tools/issues (public; no personal info). Limits: POST body ≤16384 bytes, batch ≤5 requests, stateless (no session/SSE; GET /mcp → 405). Most calculators use fixed 2026 rates (basis_year in result); if the current year differs the result carries a stale-basis warning — do not present it as a current-year figure without checking official rates.",
    "capabilities": {
     "tools": {}
    },
@@ -84,6 +84,9 @@
        },
        "items": {
         "type": "array"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -137,6 +140,9 @@
        },
        "basis_year": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -246,6 +252,9 @@
          "number",
          "null"
         ]
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -307,6 +316,9 @@
         "type": "array"
        },
        "as_of": {
+        "type": "string"
+       },
+       "human_page": {
         "type": "string"
        }
       },
@@ -383,6 +395,9 @@
        },
        "basis_year": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -431,6 +446,9 @@
         "type": "object"
        },
        "as_of": {
+        "type": "string"
+       },
+       "human_page": {
         "type": "string"
        }
       },
@@ -496,6 +514,9 @@
        },
        "covered": {
         "type": "boolean"
+       },
+       "human_page": {
+        "type": "string"
        }
       }
      }
@@ -541,6 +562,9 @@
        },
        "total_krw": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -595,6 +619,9 @@
        },
        "basis_year": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -656,6 +683,9 @@
        },
        "basis_year": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -716,6 +746,9 @@
        },
        "total_krw": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -765,6 +798,9 @@
        },
        "below_minimum": {
         "type": "boolean"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -820,6 +856,9 @@
        },
        "eligible": {
         "type": "boolean"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -887,9 +926,15 @@
         "type": "number"
        },
        "unused_leave_pay_krw": {
-        "type": "number"
+        "type": [
+         "number",
+         "null"
+        ]
        },
        "basis": {
+        "type": "string"
+       },
+       "human_page": {
         "type": "string"
        }
       },
@@ -954,6 +999,9 @@
        },
        "total_payment_krw": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -1026,6 +1074,9 @@
        },
        "principal_total_krw": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -1090,6 +1141,9 @@
        },
        "legal_cap_percent": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -1160,6 +1214,17 @@
         ]
        },
        {
+        "properties": {
+         "kind": {
+          "const": "lease"
+         }
+        },
+        "required": [
+         "kind",
+         "monthly_rent_krw"
+        ]
+       },
+       {
         "required": [
          "price_krw"
         ]
@@ -1177,6 +1242,9 @@
        },
        "cap_rate_percent": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -1237,6 +1305,9 @@
        },
        "eligible_year": {
         "type": "boolean"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -1319,6 +1390,9 @@
        },
        "gain_krw": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -1375,6 +1449,9 @@
        },
        "employer_monthly_krw": {
         "type": "object"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -1492,6 +1569,9 @@
        },
        "determined_tax_krw": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -1554,8 +1634,7 @@
          "city",
          "etc"
         ],
-        "description": "최우선변제 지역 구분",
-        "default": "seoul"
+        "description": "최우선변제 지역 구분(미입력 시 capital_region으로 추정: 수도권=seoul, 비수도권=etc)"
        }
       },
       "required": [
@@ -1573,6 +1652,9 @@
         "type": "boolean"
        },
        "safety_level_heuristic": {
+        "type": "string"
+       },
+       "human_page": {
         "type": "string"
        }
       },
@@ -1650,6 +1732,9 @@
        },
        "basis_year": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -1682,7 +1767,7 @@
          "relative",
          "other"
         ],
-        "description": "spouse=배우자|ascendant=직계존속|descendant=직계비속|relative=기타친족|other=그 외"
+        "description": "증여자 기준 spouse=배우자|ascendant=부모·조부모에게 받음|descendant=자녀에게 받음|relative=기타친족|other=그 외"
        },
        "minor": {
         "type": "boolean",
@@ -1691,7 +1776,7 @@
        },
        "skip_generation": {
         "type": "boolean",
-        "description": "세대생략 증여",
+        "description": "세대생략 증여(조부모→손자녀 등 relation=ascendant일 때만 30%, 미성년 20억 초과 40% 할증; 비대상 관계는 미적용+경고)",
         "default": false
        },
        "parent_deceased": {
@@ -1745,6 +1830,9 @@
        },
        "effective_rate_percent": {
         "type": "number"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -1837,6 +1925,7 @@
         },
         "then": {
          "required": [
+          "base_date",
           "target_date"
          ]
         }
@@ -1888,6 +1977,9 @@
         "type": "number"
        },
        "result_date": {
+        "type": "string"
+       },
+       "human_page": {
         "type": "string"
        }
       },
@@ -2402,14 +2494,14 @@
    "endpoint": "https://global-format-tools.tlschs10038.workers.dev/mcp",
    "repo": null,
    "homepage": "https://tlschs10038.github.io/tools/",
-   "version": "0.1.16",
+   "version": "0.1.18",
    "server_info": {
     "name": "global-format-tools",
-    "version": "0.1.16",
+    "version": "0.1.18",
     "title": "Global Format Tools"
    },
    "protocol_version": "2025-06-18",
-   "instructions": "Free format/checksum validation — no auth, API key, signup or payment; call tools directly. Tool map: validate=iban_format_validate, phone_format_validate, postal_format_validate, email_format_validate, identifier_checksum_validate(ISIN/LEI/GTIN/ISBN); lookup=country_facts; dates=business_days(weekends only, no holidays). Compare/batch: send up to 5 tools/call requests in one JSON-RPC batch array (distinct ids) to validate several identifiers at once. structuredContent is the full result (outputSchema lists core fields); content text is the full JSON for small results and a compact summary for large ones. Format only: Results never prove existence, issuance, ownership or usability. Inputs are not stored; identifier responses are masked. Do not send secrets or full payment credentials. Companion server Korea Tools (Korean tax/salary/benefit/deadline calculators, 26 tools): https://korea-tools.tlschs10038.workers.dev/mcp. Limits: POST body ≤8192 bytes, batch ≤5 requests, stateless (no session/SSE; GET /mcp → 405). status unsupported_country/not_applicable means valid_format is null (not judged) — never report such input as invalid.",
+   "instructions": "Free format/checksum validation — no auth, API key, signup or payment; call tools directly. Tool map: validate=iban_format_validate, phone_format_validate, postal_format_validate, email_format_validate, identifier_checksum_validate(ISIN/LEI/GTIN/ISBN); lookup=country_facts; dates=business_days(weekends only, no holidays). Compare/batch: send up to 5 tools/call requests in one JSON-RPC batch array (distinct ids) to validate several identifiers at once. structuredContent is the full result (outputSchema lists core fields); content text is the full JSON for small results and a compact summary for large ones. Format only: Results never prove existence, issuance, ownership or usability. Inputs are not stored; identifier responses are masked. Do not send secrets or full payment credentials. Companion server Korea Tools (Korean tax/salary/benefit/deadline calculators, 26 tools): https://korea-tools.tlschs10038.workers.dev/mcp. Limits: POST body ≤8192 bytes, batch ≤5 requests, stateless (no session/SSE; GET /mcp → 405). Every result carries human_page: share that link with the human user so they can open the original page and verify themselves; do not fetch or open human_page yourself. status unsupported_country/not_applicable means valid_format is null (not judged) — never report such input as invalid.",
    "capabilities": {
     "tools": {}
    },
@@ -2452,6 +2544,9 @@
        },
        "checksum_ok": {
         "type": "boolean"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -2492,6 +2587,9 @@
         ]
        },
        "calling_code": {
+        "type": "string"
+       },
+       "human_page": {
         "type": "string"
        }
       },
@@ -2539,6 +2637,9 @@
        },
        "country_code": {
         "type": "string"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -2579,6 +2680,12 @@
         ]
        },
        "domain": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "human_page": {
         "type": "string"
        }
       },
@@ -2632,6 +2739,9 @@
        },
        "kind": {
         "type": "string"
+       },
+       "human_page": {
+        "type": "string"
        }
       },
       "required": [
@@ -2672,6 +2782,9 @@
         "type": "string"
        },
        "name": {
+        "type": "string"
+       },
+       "human_page": {
         "type": "string"
        }
       },
@@ -2735,6 +2848,9 @@
         "type": "string"
        },
        "start_date": {
+        "type": "string"
+       },
+       "human_page": {
         "type": "string"
        }
       },

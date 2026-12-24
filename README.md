@@ -9,10 +9,10 @@ A static, developer-facing console for two free, unauthenticated remote MCP serv
 
 ## What it does
 
-- **Schema explorer** — server tabs, keyword filter, and a schema-driven request form built from each tool's live `inputSchema` (enums become selects, numbers get min/max/step, booleans become switches, arrays accept comma-separated values or JSON). The snapshot also carries each tool's `outputSchema` (33/33 tools at v0.8.10 / v0.1.16): an **Output schema (JSON)** panel shows it and a badge counts its output fields. Live results are read from `structuredContent` and checked against the output schema in the response summary (required keys present, declared types match — or the missing/mismatched keys are listed).
+- **Schema explorer** — server tabs, keyword filter, and a schema-driven request form built from each tool's live `inputSchema` (enums become selects, numbers get min/max/step, booleans become switches, arrays accept comma-separated values or JSON). The snapshot also carries each tool's `outputSchema` (33/33 tools at v0.8.16 / v0.1.18): an **Output schema (JSON)** panel shows it and a badge counts its output fields. Live results are read from `structuredContent` and checked against the output schema in the response summary (required keys present, declared types match — or the missing/mismatched keys are listed).
 - **Sample presets** — one to three curated inputs per tool in `scripts/samples.json`, all verified against the live servers.
 - **Raw JSON mode** — edit the `arguments` object directly, then run it or copy `cURL`.
-- **Honest live calls** — pressing **Run tools/call** sends a real JSON-RPC 2.0 `POST` from the browser. On success the response panel shows HTTP status, latency, response bytes, `isError`, and the `receipt {id, as_of}` / `source_page` summary. If the browser blocks the call (CORS), it shows the real network error and a ready-to-run `cURL` and Python command for the same call — it never fakes a result.
+- **Honest live calls** — pressing **Run tools/call** sends a real JSON-RPC 2.0 `POST` from the browser. On success the response panel shows HTTP status, latency, response bytes, `isError`, and the `receipt {id, as_of}` / `source_page` / `human_page` summary. If the browser blocks the call (CORS), it shows the real network error and a ready-to-run `cURL` and Python command for the same call — it never fakes a result.
 - **Client setup** — copy-ready configs for Claude Code, Cursor, VS Code and Claude Desktop, for both servers.
 - **Live connection probe** — sends a real `initialize` request; the status pill flips to **Live** only after a valid response is parsed.
 - **Status summary** — the response summary shows `status`, `valid_format` (including `null — not judged` for `unsupported_country` / `not_applicable`), masked value, receipt/source_page and the outputSchema check.
@@ -51,11 +51,11 @@ python3 scripts/build_snapshot.py     # initialize + tools/list + CORS probe →
 python3 scripts/build_discovery.py    # catalog in index.html + llms.txt
 ```
 
-Both scripts use only the Python standard library. A plain browser-like `User-Agent` is sent because Cloudflare rejects the default `Python-urllib` agent.
+Both scripts use only the Python standard library. A plain browser-like `User-Agent` is sent because Cloudflare rejects the default `Python-urllib` agent. Every snapshot/validation request also sends `x-self-test: 1` so our own probes are not counted as demand in the server call counter.
 
 ## CORS status
 
-Both Workers endpoints now answer `OPTIONS` with **HTTP 204** and send `Access-Control-Allow-Origin: *` (Korea Tools v0.8.10, Global Format Tools v0.1.16), so browsers can call them directly from `https://tlschs10038.github.io` and the console runs in **Live** mode. The snapshot still records the CORS probe; if an endpoint ever drops the headers, the console falls back to **Snapshot mode** with the exact network error and a copyable `cURL` — no site change is needed.
+Both Workers endpoints now answer `OPTIONS` with **HTTP 204** and send `Access-Control-Allow-Origin: *` (Korea Tools v0.8.16, Global Format Tools v0.1.18), so browsers can call them directly from `https://tlschs10038.github.io` and the console runs in **Live** mode. The snapshot still records the CORS probe; if an endpoint ever drops the headers, the console falls back to **Snapshot mode** with the exact network error and a copyable `cURL` — no site change is needed.
 
 ## Tests
 

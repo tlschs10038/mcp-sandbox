@@ -180,7 +180,7 @@ try:
         page.wait_for_function("() => document.getElementById('probe-result').textContent.includes('Live:')", timeout=15000)
         probe = page.locator("#probe-result").inner_text()
         print("  probe:", probe)
-        check("Live: initialize returned korea-tools v0.8.10" in probe, f"probe live text wrong: {probe!r}")
+        check("Live: initialize returned korea-tools v0.8.16" in probe, f"probe live text wrong: {probe!r}")
 
         # --- Global Format Tools live run ---
         page.locator('#server-tabs .seg-btn[data-server="global-format-tools"]').click()

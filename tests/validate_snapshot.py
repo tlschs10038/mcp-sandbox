@@ -43,6 +43,7 @@ def rpc(url: str, payload: dict, timeout: int = 30):
     req.add_header("Content-Type", "application/json")
     req.add_header("Accept", "application/json, text/event-stream")
     req.add_header("User-Agent", UA)
+    req.add_header("x-self-test", "1")  # our own validation calls are not demand
     t0 = time.perf_counter()
     try:
         with urllib.request.urlopen(req, timeout=timeout) as res:
@@ -135,6 +136,8 @@ def main() -> int:
             out_schema = t.get("outputSchema") or {}
             ok(out_schema.get("type") == "object" and isinstance(out_schema.get("properties", {}), dict),
                f"{t['name']}: outputSchema missing or not an object schema")
+            ok(isinstance(out_schema.get("properties", {}).get("human_page"), dict),
+               f"{t['name']}: outputSchema missing human_page")
             ok(t["name"] in samples and len(samples[t["name"]]) >= 1, f"{t['name']}: no sample inputs")
             for smp in samples.get(t["name"], []):
                 ok(bool(smp.get("label")) and isinstance(smp.get("arguments"), dict), f"{t['name']}: malformed sample")
@@ -145,7 +148,7 @@ def main() -> int:
     print(f"   tools: {total} · samples: {sum(len(v) for s in servers for v in s['samples'].values())}")
 
     print("2. Live initialize + tools/list vs snapshot")
-    live_calls = {"total": 0, "ok": 0, "isError": 0, "receipts": 0, "source_pages": 0, "bytes": 0, "ms": []}
+    live_calls = {"total": 0, "ok": 0, "isError": 0, "receipts": 0, "source_pages": 0, "human_pages": 0, "bytes": 0, "ms": []}
     for s in servers:
         status, init, ms, _ = rpc(s["endpoint"], {
             "jsonrpc": "2.0", "id": 1, "method": "initialize",
@@ -194,6 +197,10 @@ def main() -> int:
                         payload = json.loads(content[0]["text"])
                     except Exception:
                         payload = None
+                ok(isinstance(payload, dict) and isinstance((payload or {}).get("human_page"), str) and payload["human_page"].startswith("https://"),
+                   f"{t['name']} [{label}]: human_page missing")
+                if isinstance(payload, dict) and isinstance(payload.get("human_page"), str):
+                    live_calls["human_pages"] += 1
                 if s["id"] == "korea-tools":
                     ok(isinstance(payload, dict) and bool((payload or {}).get("receipt", {}).get("id")), f"{t['name']} [{label}]: receipt missing")
                     ok(isinstance(payload, dict) and bool((payload or {}).get("source_page")), f"{t['name']} [{label}]: source_page missing")
@@ -206,7 +213,7 @@ def main() -> int:
     ms_sorted = sorted(live_calls["ms"]) or [0]
     print(
         f"   live calls: {live_calls['ok']}/{live_calls['total']} ok · isError {live_calls['isError']} · "
-        f"receipts {live_calls['receipts']} · source_page {live_calls['source_pages']} · "
+        f"receipts {live_calls['receipts']} · source_page {live_calls['source_pages']} · human_page {live_calls['human_pages']} · "
         f"median {ms_sorted[len(ms_sorted)//2]:.0f} ms · max {max(ms_sorted):.0f} ms · {live_calls['bytes']:,} bytes"
     )
 
