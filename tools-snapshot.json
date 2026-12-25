@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-24T14:14:44+09:00",
- "generated_at_label": "2026-12-24 14:14 KST",
+ "generated_at": "2026-12-25T14:17:19+09:00",
+ "generated_at_label": "2026-12-25 14:17 KST",
  "protocol_version": "2025-06-18",
  "capture_method": "Live JSON-RPC POST (initialize, tools/list) captured by scripts/build_snapshot.py",
  "servers": [
@@ -10,10 +10,10 @@
    "endpoint": "https://korea-tools.tlschs10038.workers.dev/mcp",
    "repo": "https://github.com/tlschs10038/korea-tools",
    "homepage": "https://tlschs10038.github.io/calc/",
-   "version": "0.8.16",
+   "version": "0.8.17",
    "server_info": {
     "name": "korea-tools",
-    "version": "0.8.16",
+    "version": "0.8.17",
     "title": "Korea Tools"
    },
    "protocol_version": "2025-06-18",
@@ -2494,10 +2494,10 @@
    "endpoint": "https://global-format-tools.tlschs10038.workers.dev/mcp",
    "repo": null,
    "homepage": "https://tlschs10038.github.io/tools/",
-   "version": "0.1.18",
+   "version": "0.1.20",
    "server_info": {
     "name": "global-format-tools",
-    "version": "0.1.18",
+    "version": "0.1.20",
     "title": "Global Format Tools"
    },
    "protocol_version": "2025-06-18",
