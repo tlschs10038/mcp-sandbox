@@ -2,12 +2,15 @@
 """Validate tools-snapshot.json and run every curated sample against the live servers.
 
 Checks:
-  1. Snapshot structure: 2 servers, 26 + 7 tools, unique names, inputSchema + outputSchema shape, CORS probe fields.
+  1. Snapshot structure: 2 servers, 26 + 7 tools, unique names, inputSchema + outputSchema shape, CORS probe fields,
+     and the MCP Registry entry captured next to the live version.
   2. Samples: every tool has >=1 sample; each sample only uses schema properties, satisfies required,
      types, enums and numeric/string bounds.
   3. Live: initialize + tools/list match the snapshot (version, tool names).
-  4. Live: tools/call for every sample returns a JSON-RPC result (no error) with structuredContent, and receipt +
-     source_page on Korea Tools successful results.
+  4. Live: tools/call for every sample returns a JSON-RPC result (no error) with structuredContent,
+     human_page with the three UTM handoff parameters, and receipt + source_page on Korea Tools successful results.
+  5. Edge cases (tests/edge_cases.json): country_code resolution, business_days country:KR redirect,
+     not_applicable, and human_page on success/error results.
 """
 from __future__ import annotations
 
@@ -17,6 +20,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAP = ROOT / "tools-snapshot.json"
@@ -123,6 +127,11 @@ def main() -> int:
         for k in ("tested_origin", "options_status", "post_with_origin_status", "browser_callable"):
             ok(k in cors, f"{s['id']}: cors.{k} missing")
         ok((cors.get("options_status"), bool(cors.get("options_allow_origin"))) is not None, f"{s['id']}: cors probe empty")
+        ok("x-self-test" in (cors.get("options_allow_headers") or "").lower(), f"{s['id']}: CORS preflight does not allow x-self-test")
+        reg = s.get("registry") or {}
+        ok(reg.get("name") == s.get("registry_name"), f"{s['id']}: registry.name missing or unexpected")
+        ok(bool(reg.get("latest_version")), f"{s['id']}: registry.latest_version missing")
+        ok(bool(reg.get("checked_at")), f"{s['id']}: registry.checked_at missing")
         samples = s.get("samples") or {}
         for t in s["tools"]:
             total += 1
@@ -148,7 +157,7 @@ def main() -> int:
     print(f"   tools: {total} · samples: {sum(len(v) for s in servers for v in s['samples'].values())}")
 
     print("2. Live initialize + tools/list vs snapshot")
-    live_calls = {"total": 0, "ok": 0, "isError": 0, "receipts": 0, "source_pages": 0, "human_pages": 0, "bytes": 0, "ms": []}
+    live_calls = {"total": 0, "ok": 0, "isError": 0, "receipts": 0, "source_pages": 0, "human_pages": 0, "utm_pages": 0, "bytes": 0, "ms": []}
     for s in servers:
         status, init, ms, _ = rpc(s["endpoint"], {
             "jsonrpc": "2.0", "id": 1, "method": "initialize",
@@ -201,6 +210,12 @@ def main() -> int:
                    f"{t['name']} [{label}]: human_page missing")
                 if isinstance(payload, dict) and isinstance(payload.get("human_page"), str):
                     live_calls["human_pages"] += 1
+                    q = parse_qs(urlparse(payload["human_page"]).query)
+                    utm_ok = (q.get("utm_source") == ["mcp"] and q.get("utm_medium") == ["ai_agent"]
+                              and q.get("utm_campaign") == [t["name"]])
+                    ok(utm_ok, f"{t['name']} [{label}]: human_page UTM handoff parameters missing or wrong ({payload['human_page']})")
+                    if utm_ok:
+                        live_calls["utm_pages"] += 1
                 if s["id"] == "korea-tools":
                     ok(isinstance(payload, dict) and bool((payload or {}).get("receipt", {}).get("id")), f"{t['name']} [{label}]: receipt missing")
                     ok(isinstance(payload, dict) and bool((payload or {}).get("source_page")), f"{t['name']} [{label}]: source_page missing")
@@ -213,12 +228,13 @@ def main() -> int:
     ms_sorted = sorted(live_calls["ms"]) or [0]
     print(
         f"   live calls: {live_calls['ok']}/{live_calls['total']} ok · isError {live_calls['isError']} · "
-        f"receipts {live_calls['receipts']} · source_page {live_calls['source_pages']} · human_page {live_calls['human_pages']} · "
+        f"receipts {live_calls['receipts']} · source_page {live_calls['source_pages']} · human_page {live_calls['human_pages']} "
+        f"(UTM {live_calls['utm_pages']}/{live_calls['human_pages']}) · "
         f"median {ms_sorted[len(ms_sorted)//2]:.0f} ms · max {max(ms_sorted):.0f} ms · {live_calls['bytes']:,} bytes"
     )
 
     print("4. Site files")
-    for rel in ["index.html", "privacy.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "favicon.svg", "assets/img/og-cover.png"]:
+    for rel in ["index.html", "privacy.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "favicon.svg", "assets/img/og-cover.png", "tests/edge_cases.json"]:
         p = ROOT / rel
         ok(p.is_file() and p.stat().st_size > 0, f"missing or empty: {rel}")
     html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -231,6 +247,80 @@ def main() -> int:
     for banned in ["localStorage", "sessionStorage", "indexedDB"]:
         ok(f"{banned}.setItem" not in app and f"{banned}.getItem" not in app and f"{banned}.open" not in app, f"storage API used: {banned}")
     ok("document.cookie" not in app and "document.cookie" not in html, "document.cookie used")
+    ok('id="server-registry-line"' in html, "index.html missing server-registry-line")
+    ok("human_page" in app, "app.js does not surface human_page in the response summary")
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    for s in servers:
+        reg_version = (s.get("registry") or {}).get("latest_version")
+        ok(f"v{s['version']}" in html, f"index.html catalog missing live version v{s['version']}")
+        ok(f"v{s['version']}" in llms, f"llms.txt missing live version v{s['version']}")
+        ok(bool(reg_version) and f"v{reg_version}" in llms, f"llms.txt missing registry latest version for {s['id']}")
+        if reg_version and reg_version != s["version"]:
+            ok(f"Registry" in llms and reg_version in llms, f"llms.txt does not distinguish registry v{reg_version} from live v{s['version']}")
+
+    print("5. Behavior edge cases (tests/edge_cases.json)")
+    edge_path = ROOT / "tests" / "edge_cases.json"
+    edge_cases = json.loads(edge_path.read_text(encoding="utf-8"))["cases"]
+    by_id = {s["id"]: s for s in servers}
+    edge_ok = 0
+    for case in edge_cases:
+        cid = case["id"]
+        server = by_id.get(case["server"])
+        if not ok(server is not None, f"{cid}: unknown server {case['server']}"):
+            continue
+        status, res, ms, _ = rpc(server["endpoint"], {
+            "jsonrpc": "2.0", "id": 8, "method": "tools/call",
+            "params": {"name": case["tool"], "arguments": case["arguments"]},
+        })
+        good = status == 200 and "result" in res and not res.get("error")
+        if not ok(good, f"{cid}: call failed HTTP {status} {str(res)[:160]}"):
+            continue
+        result = res["result"]
+        payload = result.get("structuredContent")
+        if payload is None:
+            try:
+                payload = json.loads((result.get("content") or [{}])[0].get("text", ""))
+            except Exception:
+                payload = None
+        if not ok(isinstance(payload, dict), f"{cid}: structuredContent missing"):
+            continue
+        exp = case["expect"]
+        local_ok = True
+        before = len(failures)
+        if exp.get("isError") is True:
+            ok(result.get("isError") is True, f"{cid}: expected isError true, got {result.get('isError')!r}")
+            err = payload.get("error") or {}
+            ok(err.get("code") == exp.get("error_code"), f"{cid}: error.code {err.get('code')!r} != {exp.get('error_code')!r}")
+            for needle in exp.get("message_contains", []):
+                ok(needle in (err.get("message") or ""), f"{cid}: error.message missing {needle!r}")
+        else:
+            ok(result.get("isError") is not True, f"{cid}: unexpected isError true")
+            for key in ("status", "country_code", "calling_code", "name", "result_date", "business_days", "business_days_inclusive",
+                        "skipped_holiday_days", "skipped_weekend_days"):
+                if key in exp:
+                    ok(payload.get(key) == exp[key], f"{cid}: {key} {payload.get(key)!r} != {exp[key]!r}")
+            if "valid_format" in exp:
+                ok(payload.get("valid_format") == exp["valid_format"], f"{cid}: valid_format {payload.get('valid_format')!r} != {exp['valid_format']!r}")
+            if "excludes_contains" in exp:
+                ok(exp["excludes_contains"] in (payload.get("excludes") or ""), f"{cid}: excludes missing {exp['excludes_contains']!r}")
+            if "hint_contains" in exp:
+                ok(exp["hint_contains"] in (payload.get("hint") or ""), f"{cid}: hint missing {exp['hint_contains']!r}")
+            if "calling_code_region_contains" in exp:
+                ok(exp["calling_code_region_contains"].lower() in (payload.get("calling_code_region") or "").lower(),
+                   f"{cid}: calling_code_region {payload.get('calling_code_region')!r} missing {exp['calling_code_region_contains']!r}")
+        campaign = exp.get("human_page_utm_campaign")
+        hp = payload.get("human_page")
+        if isinstance(campaign, str):
+            if ok(isinstance(hp, str) and hp.startswith("https://tlschs10038.github.io/"), f"{cid}: human_page missing"):
+                q = parse_qs(urlparse(hp).query)
+                ok(q.get("utm_source") == ["mcp"] and q.get("utm_medium") == ["ai_agent"] and q.get("utm_campaign") == [campaign],
+                   f"{cid}: human_page UTM handoff parameters missing or wrong ({hp})")
+        elif campaign is None:
+            ok(hp is None, f"{cid}: this server's error result now carries human_page ({hp}) — update edge_cases.json")
+        if len(failures) == before:
+            edge_ok += 1
+        time.sleep(0.12)
+    print(f"   edge cases: {edge_ok}/{len(edge_cases)} passed")
 
     print(f"\n{checks} checks · {len(failures)} failures")
     if failures:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Playwright QA for MCP Sandbox (desktop 1280x900 + mobile 390x844).
+"""Playwright QA for MCP Sandbox (desktop 1440x900 + mobile 390x844).
 
 Usage: python3 tests/browser_qa.py [URL]
 Default URL: http://localhost:8080/
@@ -26,7 +26,7 @@ from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
 
 URL = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8080/").rstrip("/") + "/"
 SIZES = [
-    {"name": "pc", "w": 1280, "h": 900, "mobile": False},
+    {"name": "pc", "w": 1440, "h": 900, "mobile": False},
     {"name": "mobile", "w": 390, "h": 844, "mobile": True},
 ]
 failures: list[str] = []
@@ -75,6 +75,7 @@ def run_viewport(b, cfg: dict) -> dict:
         device_scale_factor=1,
         is_mobile=cfg["mobile"],
         has_touch=cfg["mobile"],
+        extra_http_headers={"x-self-test": "1"},
     )
     try:
         ctx.grant_permissions(["clipboard-read", "clipboard-write"])
@@ -137,6 +138,12 @@ def run_viewport(b, cfg: dict) -> dict:
     check(page.locator("#catalog .catalog-list li").count() == 33, f"{name}: catalog should list 33 tools")
     check(page.locator("#workspace-content").is_visible(), f"{name}: workspace not visible after load")
     check(any(k in page.locator("#server-cors-line").inner_text().lower() for k in ("allowed", "live")), f"{name}: cors line should report browser calls allowed ({page.locator('#server-cors-line').inner_text()!r})")
+    reg_line = page.locator("#server-registry-line").inner_text().strip()
+    korea_reg = next((s.get("registry") or {} for s in snap["servers"] if s["id"] == "korea-tools"), {})
+    check("MCP Registry latest" in reg_line and korea_reg.get("latest_version", "") in reg_line,
+          f"{name}: registry line should show latest published version ({reg_line!r})")
+    check("live endpoint" in reg_line and snap["servers"][0]["version"] in reg_line or "matches live" in reg_line,
+          f"{name}: registry line should distinguish live version ({reg_line!r})")
     check(page.locator("#tool-title").inner_text().strip() == "공모전·지원금 마감", f"{name}: initial tool title unexpected: {page.locator('#tool-title').inner_text()!r}")
     overflow("initial")
     touch("initial")
@@ -207,6 +214,9 @@ def run_viewport(b, cfg: dict) -> dict:
     check("net_monthly_krw" in body_txt, f"{name}: live salary response missing net_monthly_krw")
     summary_txt = page.locator("#response-summary").inner_text()
     check("outputschema" in summary_txt.lower() and "matches" in summary_txt.lower(), f"{name}: outputSchema match row missing ({summary_txt[:120]!r})")
+    check("human_page" in summary_txt.lower() and "utm_source=mcp" in summary_txt and "utm_medium=ai_agent" in summary_txt and "utm_campaign=korea_net_salary" in summary_txt,
+          f"{name}: human_page UTM handoff row missing ({summary_txt[:200]!r})")
+    check(page.locator("#response-summary a").count() == 2, f"{name}: expected source_page + human_page anchors in summary ({page.locator('#response-summary a').count()})")
     check(page.locator("#mode-pill").get_attribute("data-mode") == "live", f"{name}: mode pill should flip to live")
     check("Live · browser calls allowed" in page.locator("#mode-pill-text").inner_text(), f"{name}: mode pill text mismatch")
     check("live" in page.locator("#server-cors-line").inner_text().lower(), f"{name}: cors line did not switch to live")
@@ -268,6 +278,51 @@ def run_viewport(b, cfg: dict) -> dict:
     overflow("global_na")
     touch("global_na")
     shot("04b-global-not-applicable")
+
+    # ---------- Global: country_code +82 -> KR valid_format true; +1 shared -> unsupported_country / null ----------
+    page.locator("#preset-chips .preset-chip").nth(2).click()  # KR · +82 calling code → KR
+    page.wait_for_timeout(120)
+    page.locator("#run-call").click()
+    page.wait_for_function("() => { const t = document.getElementById('response-meta').textContent; return t.includes('HTTP 200') || t.includes('blocked') || t.includes('timed out'); }", timeout=30000)
+    page.wait_for_timeout(150)
+    p82sum = page.locator("#response-summary").inner_text()
+    p82body = page.locator("#response-body").inner_text()
+    check('"valid_format": true' in p82body and '"country_code": "KR"' in p82body, f"{name}: +82 postal should resolve to KR valid_format true ({p82body[:160]!r})")
+    check("human_page" in p82sum.lower() and "utm_campaign=postal_format_validate" in p82sum, f"{name}: +82 postal summary missing human_page ({p82sum[:160]!r})")
+    page.locator("#preset-chips .preset-chip").nth(3).click()  # +1 shared code -> unsupported_country
+    page.wait_for_timeout(120)
+    page.locator("#run-call").click()
+    page.wait_for_function("() => { const t = document.getElementById('response-meta').textContent; return t.includes('HTTP 200') || t.includes('blocked') || t.includes('timed out'); }", timeout=30000)
+    page.wait_for_timeout(150)
+    p1sum = page.locator("#response-summary").inner_text()
+    check("unsupported_country" in p1sum, f"{name}: +1 shared code should be unsupported_country ({p1sum[:160]!r})")
+    check("null" in p1sum and "not judged" in p1sum, f"{name}: +1 shared code valid_format should be null not judged ({p1sum[:160]!r})")
+    overflow("global_postal_plus")
+    touch("global_postal_plus")
+    shot("04c-global-postal-plus1")
+
+    # ---------- Global: business_days with country KR -> error redirect + human_page ----------
+    page.locator('#tool-list [data-tool="business_days"]').click()
+    page.wait_for_timeout(250)
+    page.locator("#mode-raw").click()
+    page.wait_for_timeout(120)
+    page.locator("#raw-input").fill('{"start_date":"2026-12-21","end_date":"2026-12-31","country":"KR"}')
+    page.locator("#run-call").click()
+    page.wait_for_function("() => { const t = document.getElementById('response-meta').textContent; return t.includes('HTTP 200') || t.includes('blocked') || t.includes('timed out'); }", timeout=30000)
+    page.wait_for_timeout(150)
+    bdmeta = page.locator("#response-meta").inner_text()
+    bdsum = page.locator("#response-summary").inner_text()
+    bdbody = page.locator("#response-body").inner_text()
+    check("isError: true" in bdmeta, f"{name}: business_days country KR should be isError true ({bdmeta!r})")
+    check("unknown_argument" in bdsum and "korea_holidays" in bdsum and "korea_date_calc" in bdsum,
+          f"{name}: business_days country KR redirect guidance missing ({bdsum[:240]!r})")
+    check("human_page" in bdsum.lower() and "utm_campaign=business_days" in bdsum, f"{name}: business_days error human_page missing ({bdsum[:240]!r})")
+    check("korea_date_calc" in bdbody, f"{name}: raw business_days error body missing redirect")
+    page.locator("#mode-form").click()
+    page.wait_for_timeout(120)
+    overflow("global_business_days_kr")
+    touch("global_business_days_kr")
+    shot("04d-global-business-days-kr")
 
     # ---------- connect section ----------
     page.locator("#connect").scroll_into_view_if_needed()

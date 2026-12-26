@@ -506,13 +506,13 @@
     ],
     "phone_format_validate": [
       {
-        "label": "Fictional US number",
+        "label": "Fictional US number (+1)",
         "arguments": {
           "phone": "+15550100123"
         }
       },
       {
-        "label": "Fictional Korean mobile shape",
+        "label": "Fictional Korean mobile (+82)",
         "arguments": {
           "phone": "+821000000000"
         }
@@ -530,6 +530,27 @@
         "label": "KR · 04524",
         "arguments": {
           "country_code": "KR",
+          "postal_code": "04524"
+        }
+      },
+      {
+        "label": "KR · +82 calling code → KR",
+        "arguments": {
+          "country_code": "+82",
+          "postal_code": "04524"
+        }
+      },
+      {
+        "label": "+1 shared code → unsupported_country (not judged)",
+        "arguments": {
+          "country_code": "+1",
+          "postal_code": "94105"
+        }
+      },
+      {
+        "label": "Malformed 12345 → unsupported_country (not judged)",
+        "arguments": {
+          "country_code": "12345",
           "postal_code": "04524"
         }
       }
@@ -582,6 +603,18 @@
         "label": "Germany · DE",
         "arguments": {
           "country_code": "DE"
+        }
+      },
+      {
+        "label": "South Korea · +82 calling code → KR",
+        "arguments": {
+          "country_code": "+82"
+        }
+      },
+      {
+        "label": "Shared +1 → unsupported_country (not judged)",
+        "arguments": {
+          "country_code": "+1"
         }
       }
     ],

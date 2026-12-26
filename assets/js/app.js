@@ -197,6 +197,17 @@
     $("server-endpoint").textContent = server.endpoint;
     $("server-protocol").textContent = "Protocol " + (server.protocol_version || "?") + " · Streamable HTTP · stateless POST";
     $("server-snapshot-line").textContent = "Schema snapshot: " + state.snapshot.generated_at_label;
+    var regLine = $("server-registry-line");
+    if (regLine) {
+      var reg = server.registry || {};
+      if (reg.latest_version) {
+        regLine.textContent = String(reg.latest_version) === String(server.version)
+          ? "MCP Registry latest: v" + reg.latest_version + " · matches live"
+          : "MCP Registry latest: v" + reg.latest_version + " · live endpoint: v" + server.version;
+      } else {
+        regLine.textContent = "";
+      }
+    }
 
     var live = state.liveStatus[server.id];
     var cors = server.cors || {};
@@ -1162,6 +1173,21 @@
       if (typeof payload.source_page === "string" && /^https?:\/\//.test(payload.source_page)) {
         rows.push(["source_page", '<a href="' + esc(payload.source_page) + '" target="_blank" rel="noopener">' + esc(payload.source_page) + "</a>"]);
       }
+      if (typeof payload.human_page === "string" && /^https?:\/\//.test(payload.human_page)) {
+        var utm = [];
+        try {
+          var hu = new URL(payload.human_page);
+          ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+            if (hu.searchParams.get(k)) utm.push(k + "=" + hu.searchParams.get(k));
+          });
+        } catch (e) {}
+        rows.push(["human_page", '<a href="' + esc(payload.human_page) + '" target="_blank" rel="noopener">' + esc(payload.human_page) + "</a>" +
+          '<span class="summary-note">Handoff link for the person · ' + (utm.length ? esc(utm.join(" · ")) : "no UTM parameters") + "</span>"]);
+      }
+      if (isError && payload.error && typeof payload.error === "object") {
+        rows.push(["error", '<span class="chip" data-tone="warn">' + esc(payload.error.code || "error") + "</span>" +
+          (payload.error.message ? " " + esc(payload.error.message) : "")]);
+      }
       if (payload.status != null) {
         var st = String(payload.status);
         var notJudged = st === "unsupported_country" || st === "not_applicable";
@@ -1179,7 +1205,7 @@
         }
       }
       if (payload.masked != null) rows.push(["masked", "<code>" + esc(String(payload.masked)) + "</code>"]);
-      if (tool && tool.outputSchema) {
+      if (tool && tool.outputSchema && !isError) {
         var check = checkOutputSchema(payload, tool.outputSchema);
         var detail;
         var tone;
@@ -1470,6 +1496,16 @@
       desc.className = "ep-desc";
       desc.textContent = SERVER_NOTES[server.id] || server.instructions || "";
       card.appendChild(desc);
+
+      var reg = server.registry || {};
+      if (reg.latest_version) {
+        var regDesc = document.createElement("p");
+        regDesc.className = "ep-desc ep-registry";
+        regDesc.textContent = String(reg.latest_version) === String(server.version)
+          ? "MCP Registry latest: v" + reg.latest_version + " · matches live"
+          : "MCP Registry latest: v" + reg.latest_version + " · live endpoint: v" + server.version;
+        card.appendChild(regDesc);
+      }
 
       var actions = document.createElement("div");
       actions.className = "ep-actions";

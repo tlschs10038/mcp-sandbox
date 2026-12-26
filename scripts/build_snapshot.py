@@ -25,6 +25,7 @@ SAMPLES = Path(__file__).resolve().parent / "samples.json"
 KST = timezone(timedelta(hours=9))
 PROTOCOL_VERSION = "2025-06-18"
 BROWSER_ORIGIN = "https://tlschs10038.github.io"
+REGISTRY_API = "https://registry.modelcontextprotocol.io/v0/servers?search={name}"
 
 SERVERS = [
     {
@@ -33,6 +34,7 @@ SERVERS = [
         "endpoint": "https://korea-tools.tlschs10038.workers.dev/mcp",
         "repo": "https://github.com/tlschs10038/korea-tools",
         "homepage": "https://tlschs10038.github.io/calc/",
+        "registry_name": "io.github.tlschs10038/korea-tools",
     },
     {
         "id": "global-format-tools",
@@ -40,6 +42,7 @@ SERVERS = [
         "endpoint": "https://global-format-tools.tlschs10038.workers.dev/mcp",
         "repo": None,
         "homepage": "https://tlschs10038.github.io/tools/",
+        "registry_name": "io.github.tlschs10038/global-format-tools",
     },
 ]
 
@@ -86,7 +89,7 @@ def probe_cors(endpoint: str) -> dict:
         headers={
             "Origin": BROWSER_ORIGIN,
             "Access-Control-Request-Method": "POST",
-            "Access-Control-Request-Headers": "content-type, mcp-protocol-version, accept",
+            "Access-Control-Request-Headers": "content-type, mcp-protocol-version, accept, x-self-test",
         },
     )
     init = {
@@ -114,9 +117,36 @@ def probe_cors(endpoint: str) -> dict:
         "tested_origin": BROWSER_ORIGIN,
         "options_status": opt_status,
         "options_allow_origin": acao_opt,
+        "options_allow_headers": opt_headers.get("access-control-allow-headers"),
         "post_with_origin_status": post_status,
         "post_allow_origin": acao_post,
         "browser_callable": bool(acao_post) and opt_status in (200, 204),
+    }
+
+
+def registry_latest(registry_name: str, now: datetime) -> dict | None:
+    """Latest published MCP Registry entry (separate from the live endpoint version)."""
+    status, _, raw = request("GET", REGISTRY_API.format(name=registry_name))
+    if status != 200:
+        print(f"registry lookup failed for {registry_name}: HTTP {status}", file=sys.stderr)
+        return None
+    entries = []
+    for item in json.loads(raw).get("servers", []):
+        server = item.get("server") or {}
+        if server.get("name") != registry_name:
+            continue
+        meta = (item.get("_meta") or {}).get("io.modelcontextprotocol.registry/official") or {}
+        entries.append((server.get("version"), meta))
+    latest = [e for e in entries if e[1].get("isLatest")]
+    if not latest:
+        return None
+    version, meta = latest[0]
+    return {
+        "name": registry_name,
+        "latest_version": version,
+        "status": meta.get("status"),
+        "published_at": meta.get("publishedAt"),
+        "checked_at": now.isoformat(timespec="seconds"),
     }
 
 
@@ -154,9 +184,11 @@ def main() -> int:
             print(f"sample mismatch for {spec['id']}: missing={missing_samples} extra={extra_samples}", file=sys.stderr)
             return 1
         cors = probe_cors(spec["endpoint"])
+        registry = registry_latest(spec["registry_name"], now)
         servers.append(
             {
                 **spec,
+                "registry": registry,
                 "version": init["result"]["serverInfo"].get("version"),
                 "server_info": init["result"]["serverInfo"],
                 "protocol_version": init["result"].get("protocolVersion"),
@@ -168,8 +200,9 @@ def main() -> int:
                 "cors": cors,
             }
         )
+        reg_ver = (registry or {}).get("latest_version")
         print(
-            f"{spec['id']}: v{servers[-1]['version']} · {len(tools)} tools · "
+            f"{spec['id']}: v{servers[-1]['version']} · {len(tools)} tools · registry latest v{reg_ver} · "
             f"OPTIONS {cors['options_status']} ACAO={cors['options_allow_origin']} · browser_callable={cors['browser_callable']}"
         )
 

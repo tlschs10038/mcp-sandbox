@@ -23,6 +23,17 @@ def first_sentence(text: str) -> str:
     return (m.group(1) if m else text).strip()
 
 
+def registry_line(s: dict) -> str | None:
+    reg = s.get("registry") or {}
+    reg_ver = reg.get("latest_version")
+    if not reg_ver:
+        return None
+    live = s.get("version", "?")
+    if str(reg_ver) == str(live):
+        return f"MCP Registry latest: v{reg_ver} · matches live"
+    return f"MCP Registry latest: v{reg_ver} · live endpoint: v{live}"
+
+
 def catalog_html(snap: dict) -> str:
     out = ['<div class="catalog-grid">']
     for s in snap["servers"]:
@@ -33,6 +44,9 @@ def catalog_html(snap: dict) -> str:
             f'<span class="version-tag">{s["tool_count"]} tools</span></h3>'
         )
         out.append(f'    <p class="cat-meta">{html.escape(s["endpoint"])}</p>')
+        reg_text = registry_line(s)
+        if reg_text:
+            out.append(f'    <p class="cat-meta">{html.escape(reg_text)}</p>')
         out.append('    <ul class="catalog-list">')
         for t in s["tools"]:
             name = html.escape(t["name"])
@@ -64,11 +78,24 @@ def llms_txt(snap: dict) -> str:
         "Both servers speak JSON-RPC 2.0 over stateless Streamable HTTP: POST to /mcp, Accept: application/json, text/event-stream. "
         "No auth, no API key, no session ID. A single tools/call POST works without a prior initialize. Protocol " + snap.get("protocol_version", "2025-06-18") + ". Rate limits apply.",
         "",
+        "Every result carries `human_page`: the original page a person can open to verify or recalculate, tagged "
+        "`utm_source=mcp`, `utm_medium=ai_agent`, `utm_campaign=<tool>`. Share it with the person; do not fetch it yourself. "
+        "Global Format Tools results carry `status` and `valid_format` (null = not judged, e.g. unsupported_country). "
+        "`business_days` takes no country argument: passing `country: \"KR\"` returns an error that redirects to Korea Tools "
+        "`korea_holidays` / `korea_date_calc`.",
+        "",
     ]
     for s in snap["servers"]:
         lines.append(f"### {s['title']} (v{s.get('version', '?')}, {s['tool_count']} tools)")
         lines.append("")
         lines.append("- Endpoint: " + s["endpoint"])
+        reg = s.get("registry") or {}
+        if reg.get("latest_version"):
+            same = str(reg["latest_version"]) == str(s.get("version"))
+            lines.append(
+                f"- MCP Registry: {reg['name']} · latest published v{reg['latest_version']} · "
+                f"live endpoint v{s.get('version')}" + (" (same)" if same else " (registry is behind live)")
+            )
         instr = re.sub(r"\s+", " ", s.get("instructions", "")).strip()
         if instr:
             lines.append("- Server instructions: " + instr)
@@ -102,7 +129,7 @@ def llms_txt(snap: dict) -> str:
         "  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"korea_net_salary\",\"arguments\":{\"monthly_gross_krw\":4000000}}}'",
         "```",
         "",
-        "Korea Tools results carry `receipt {id, as_of}` and `source_page`; cite them as: Korea Tools <tool> <as_of> <id> <source_page>. "
+        "Korea Tools results carry `receipt {id, as_of}`, `source_page` and `human_page`; cite them as: Korea Tools <tool> <as_of> <id> <source_page>. "
         "Results are simplified general-information estimates, not legal, tax or financial advice. "
         "Global Format Tools validates format and checksum only and never proves existence, issuance, ownership or usability. "
         "Do not send personal information or full payment credentials.",

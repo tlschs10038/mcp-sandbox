@@ -134,6 +134,7 @@
           </div>
           <p class="server-line" id="server-protocol"></p>
           <p class="server-line" id="server-snapshot-line"></p>
+          <p class="server-line" id="server-registry-line"></p>
           <p class="server-line cors-line" id="server-cors-line"></p>
           <button type="button" class="btn btn-quiet btn-small" id="probe-live">Probe live connection</button>
           <p class="probe-result" id="probe-result" role="status" aria-live="polite"></p>
@@ -277,13 +278,13 @@
       </article>
       <article class="limit-card">
         <h3>Estimates, not advice</h3>
-        <p><strong>Korea Tools</strong> calculators are simplified general-information estimates, not legal, tax or financial advice. Successful results carry a <code>receipt {id, as_of}</code> and a <code>source_page</code> — verify at the official source before filing, applying or paying.</p>
-        <p><strong>Global Format Tools</strong> checks format and checksum only; it never proves existence, issuance, ownership or reachability. Do not send personal information, secrets or full payment credentials.</p>
+        <p><strong>Korea Tools</strong> calculators are simplified general-information estimates, not legal, tax or financial advice. Successful results carry a <code>receipt {id, as_of}</code>, a <code>source_page</code> and a <code>human_page</code> — a link for the person to open and verify or recalculate the result themselves (agents are asked to share it, not fetch it). Verify at the official source before filing, applying or paying.</p>
+        <p><strong>Global Format Tools</strong> checks format and checksum only; it never proves existence, issuance, ownership or reachability. Its results carry <code>human_page</code> too (the link includes <code>utm_source=mcp</code>, <code>utm_medium=ai_agent</code> and <code>utm_campaign=&lt;tool&gt;</code>). Do not send personal information, secrets or full payment credentials.</p>
       </article>
       <article class="limit-card">
         <h3>Rate limits &amp; freshness</h3>
         <p>Both endpoints are free and public with rate limits and no SLA. Tool schemas shown here come from <code>tools-snapshot.json</code>, captured from the live servers via <code>initialize</code> and <code>tools/list</code> (<span id="limits-snapshot">…</span>). Rebuild it with <code>python3 scripts/build_snapshot.py</code>.</p>
-        <p>Protocol version <code id="limits-protocol">2025-06-18</code>. Stateless: a single <code>tools/call</code> POST works without a prior <code>initialize</code>.</p>
+        <p>The live endpoint version and the latest published MCP Registry entry can differ: the server card and catalog show both (<code>MCP Registry latest</code> next to the live version). Protocol version <code id="limits-protocol">2025-06-18</code>. Stateless: a single <code>tools/call</code> POST works without a prior <code>initialize</code>.</p>
       </article>
     </div>
   </section>
@@ -296,8 +297,9 @@
     <!-- CATALOG:START -->
 <div class="catalog-grid">
   <article class="catalog-card">
-    <h3>Korea Tools <span class="version-tag">v0.8.17</span> <span class="version-tag">26 tools</span></h3>
+    <h3>Korea Tools <span class="version-tag">v0.8.18</span> <span class="version-tag">26 tools</span></h3>
     <p class="cat-meta">https://korea-tools.tlschs10038.workers.dev/mcp</p>
+    <p class="cat-meta">MCP Registry latest: v0.8.17 · live endpoint: v0.8.18</p>
     <ul class="catalog-list">
       <li><code>korea_deadlines</code><span><strong>공모전·지원금 마감</strong> — 공모전·지원금·장학금 마감 목록: Korean contest/grant/scholarship deadlines, keyword/category/within_days 필터.</span></li>
       <li><code>korea_net_salary</code><span><strong>실수령액 계산기</strong> — 실수령액·월급 세후 계산: Korean monthly take-home pay after deductions.</span></li>
@@ -305,7 +307,7 @@
       <li><code>korea_benefit_match</code><span><strong>지원금 맞춤 후보</strong> — 지원금·장학금 맞춤 후보 매칭: match profile/age/interests to Korean grant/contest candidates (keyword matching, not eligibility). interests: keyword array; comma strings split.</span></li>
       <li><code>korea_car_tax</code><span><strong>자동차세 계산기</strong> — 자동차세 계산(연납 공제·전기차 정액): Korean annual car tax.</span></li>
       <li><code>korea_deadline_digest</code><span><strong>마감 브리핑</strong> — 마감 브리핑·이번 주/이번 달 요약: Korean deadlines grouped by urgency.</span></li>
-      <li><code>korea_holidays</code><span><strong>공휴일·영업일</strong> — 공휴일·대체공휴일·영업일 계산: Korean holidays 2026-2027, or business-day count excluding holidays (start_date/end_date, both counted; D-day/age: korea_date_calc).</span></li>
+      <li><code>korea_holidays</code><span><strong>공휴일·영업일</strong> — 공휴일·대체공휴일·영업일 계산: Korean holidays 2026-2027, or business-day count excluding Korean public holidays (start_date/end_date, both counted; D-day/age: korea_date_calc).</span></li>
       <li><code>korea_vat</code><span><strong>부가세 계산기</strong> — 부가가치세·부가세 10% 계산: Korean VAT from supply amount or reverse from total.</span></li>
       <li><code>korea_property_tax</code><span><strong>재산세 계산기</strong> — 재산세 계산(공시가격 기준): yearly Korean housing property tax.</span></li>
       <li><code>korea_acquisition_tax</code><span><strong>취득세 계산기</strong> — 취득세·주택 구입 세금 계산: one-time Korean home purchase tax.</span></li>
@@ -328,8 +330,9 @@
     </ul>
   </article>
   <article class="catalog-card">
-    <h3>Global Format Tools <span class="version-tag">v0.1.20</span> <span class="version-tag">7 tools</span></h3>
+    <h3>Global Format Tools <span class="version-tag">v0.1.23</span> <span class="version-tag">7 tools</span></h3>
     <p class="cat-meta">https://global-format-tools.tlschs10038.workers.dev/mcp</p>
+    <p class="cat-meta">MCP Registry latest: v0.1.21 · live endpoint: v0.1.23</p>
     <ul class="catalog-list">
       <li><code>iban_format_validate</code><span><strong>IBAN 형식 검증</strong> — IBAN 형식·체크섬 검증: IBAN format, country length and mod-97 checksum only; no account existence/ownership check.</span></li>
       <li><code>phone_format_validate</code><span><strong>전화번호 형식 검증</strong> — 전화번호 E.164 형식 검증: E.164 phone shape and calling code only; no assignment/reachability check.</span></li>
@@ -337,7 +340,7 @@
       <li><code>email_format_validate</code><span><strong>이메일 형식 검증</strong> — 이메일 형식 검증: email syntax ONLY; cannot check whether a mailbox exists or can receive mail (no tool here can).</span></li>
       <li><code>identifier_checksum_validate</code><span><strong>식별자 체크섬 검증</strong> — ISIN·LEI·GTIN·ISBN 체크섬 검증: format/checksum for ISIN, LEI, GTIN (8/12/13/14) or ISBN (10/13) only; no issuance/registration check.</span></li>
       <li><code>country_facts</code><span><strong>국가 기본정보</strong> — 국가 기본정보 조회: basic static facts for supported countries: ISO codes, currency and calling code.</span></li>
-      <li><code>business_days</code><span><strong>영업일 계산</strong> — 영업일 계산(주말만 제외): weekdays only — count or add business days excluding weekends, NOT public holidays.</span></li>
+      <li><code>business_days</code><span><strong>영업일 계산</strong> — 영업일 계산(주말만 제외, 공휴일 미반영): weekdays only, NOT public holidays — for Korean holidays use Korea Tools korea_holidays/korea_date_calc instead.</span></li>
     </ul>
   </article>
 </div>

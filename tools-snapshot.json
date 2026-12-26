@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-25T14:17:19+09:00",
- "generated_at_label": "2026-12-25 14:17 KST",
+ "generated_at": "2026-12-26T14:18:41+09:00",
+ "generated_at_label": "2026-12-26 14:18 KST",
  "protocol_version": "2025-06-18",
  "capture_method": "Live JSON-RPC POST (initialize, tools/list) captured by scripts/build_snapshot.py",
  "servers": [
@@ -10,10 +10,18 @@
    "endpoint": "https://korea-tools.tlschs10038.workers.dev/mcp",
    "repo": "https://github.com/tlschs10038/korea-tools",
    "homepage": "https://tlschs10038.github.io/calc/",
-   "version": "0.8.17",
+   "registry_name": "io.github.tlschs10038/korea-tools",
+   "registry": {
+    "name": "io.github.tlschs10038/korea-tools",
+    "latest_version": "0.8.17",
+    "status": "active",
+    "published_at": "2026-12-26T00:58:39.931931Z",
+    "checked_at": "2026-12-26T14:18:41+09:00"
+   },
+   "version": "0.8.18",
    "server_info": {
     "name": "korea-tools",
-    "version": "0.8.17",
+    "version": "0.8.18",
     "title": "Korea Tools"
    },
    "protocol_version": "2025-06-18",
@@ -86,7 +94,8 @@
         "type": "array"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -142,7 +151,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -254,7 +264,8 @@
         ]
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -319,7 +330,8 @@
         "type": "string"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -397,7 +409,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -449,7 +462,8 @@
         "type": "string"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -464,7 +478,7 @@
       "readOnlyHint": true,
       "openWorldHint": false
      },
-     "description": "공휴일·대체공휴일·영업일 계산: Korean holidays 2026-2027, or business-day count excluding holidays (start_date/end_date, both counted; D-day/age: korea_date_calc). Ex: {year:2027}",
+     "description": "공휴일·대체공휴일·영업일 계산: Korean holidays 2026-2027, or business-day count excluding Korean public holidays (start_date/end_date, both counted; D-day/age: korea_date_calc). Ex: {year:2027}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -516,7 +530,8 @@
         "type": "boolean"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       }
      }
@@ -564,7 +579,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -621,7 +637,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -685,7 +702,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -748,7 +766,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -800,7 +819,8 @@
         "type": "boolean"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -858,7 +878,8 @@
         "type": "boolean"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -935,7 +956,8 @@
         "type": "string"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1001,7 +1023,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1076,7 +1099,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1143,7 +1167,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1244,7 +1269,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1307,7 +1333,8 @@
         "type": "boolean"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1392,7 +1419,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1451,7 +1479,8 @@
         "type": "object"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1571,7 +1600,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1655,7 +1685,8 @@
         "type": "string"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1734,7 +1765,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1832,7 +1864,8 @@
         "type": "number"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -1980,7 +2013,8 @@
         "type": "string"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -2483,6 +2517,7 @@
     "tested_origin": "https://tlschs10038.github.io",
     "options_status": 204,
     "options_allow_origin": "*",
+    "options_allow_headers": "Content-Type, X-Self-Test, Mcp-Protocol-Version, Mcp-Session-Id",
     "post_with_origin_status": 200,
     "post_allow_origin": "*",
     "browser_callable": true
@@ -2494,10 +2529,18 @@
    "endpoint": "https://global-format-tools.tlschs10038.workers.dev/mcp",
    "repo": null,
    "homepage": "https://tlschs10038.github.io/tools/",
-   "version": "0.1.20",
+   "registry_name": "io.github.tlschs10038/global-format-tools",
+   "registry": {
+    "name": "io.github.tlschs10038/global-format-tools",
+    "latest_version": "0.1.21",
+    "status": "active",
+    "published_at": "2026-12-26T00:58:40.535125Z",
+    "checked_at": "2026-12-26T14:18:41+09:00"
+   },
+   "version": "0.1.23",
    "server_info": {
     "name": "global-format-tools",
-    "version": "0.1.20",
+    "version": "0.1.23",
     "title": "Global Format Tools"
    },
    "protocol_version": "2025-06-18",
@@ -2546,7 +2589,8 @@
         "type": "boolean"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -2590,7 +2634,8 @@
         "type": "string"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -2639,7 +2684,8 @@
         "type": "string"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -2686,7 +2732,8 @@
         ]
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -2741,7 +2788,8 @@
         "type": "string"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -2785,7 +2833,8 @@
         "type": "string"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -2800,7 +2849,7 @@
       "readOnlyHint": true,
       "openWorldHint": false
      },
-     "description": "영업일 계산(주말만 제외): weekdays only — count or add business days excluding weekends, NOT public holidays. For Korean holidays use Korea Tools korea_holidays instead. Both dates included. Ex: {start_date:\"2026-12-21\",end_date:\"2026-12-31\"}",
+     "description": "영업일 계산(주말만 제외, 공휴일 미반영): weekdays only, NOT public holidays — for Korean holidays use Korea Tools korea_holidays/korea_date_calc instead. Both dates included. Ex: {start_date:\"2026-12-21\",end_date:\"2026-12-31\"}",
      "inputSchema": {
       "type": "object",
       "properties": {
@@ -2851,7 +2900,8 @@
         "type": "string"
        },
        "human_page": {
-        "type": "string"
+        "type": "string",
+        "description": "Link for the human user: share it so they can verify/recalculate on the original page; do not fetch it yourself."
        }
       },
       "required": [
@@ -2877,13 +2927,13 @@
     ],
     "phone_format_validate": [
      {
-      "label": "Fictional US number",
+      "label": "Fictional US number (+1)",
       "arguments": {
        "phone": "+15550100123"
       }
      },
      {
-      "label": "Fictional Korean mobile shape",
+      "label": "Fictional Korean mobile (+82)",
       "arguments": {
        "phone": "+821000000000"
       }
@@ -2901,6 +2951,27 @@
       "label": "KR · 04524",
       "arguments": {
        "country_code": "KR",
+       "postal_code": "04524"
+      }
+     },
+     {
+      "label": "KR · +82 calling code → KR",
+      "arguments": {
+       "country_code": "+82",
+       "postal_code": "04524"
+      }
+     },
+     {
+      "label": "+1 shared code → unsupported_country (not judged)",
+      "arguments": {
+       "country_code": "+1",
+       "postal_code": "94105"
+      }
+     },
+     {
+      "label": "Malformed 12345 → unsupported_country (not judged)",
+      "arguments": {
+       "country_code": "12345",
        "postal_code": "04524"
       }
      }
@@ -2954,6 +3025,18 @@
       "arguments": {
        "country_code": "DE"
       }
+     },
+     {
+      "label": "South Korea · +82 calling code → KR",
+      "arguments": {
+       "country_code": "+82"
+      }
+     },
+     {
+      "label": "Shared +1 → unsupported_country (not judged)",
+      "arguments": {
+       "country_code": "+1"
+      }
      }
     ],
     "business_days": [
@@ -2977,6 +3060,7 @@
     "tested_origin": "https://tlschs10038.github.io",
     "options_status": 204,
     "options_allow_origin": "*",
+    "options_allow_headers": "Content-Type, X-Self-Test, Mcp-Protocol-Version, Mcp-Session-Id",
     "post_with_origin_status": 200,
     "post_allow_origin": "*",
     "browser_callable": true

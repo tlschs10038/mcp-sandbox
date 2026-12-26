@@ -3,16 +3,19 @@
 > A static browser console and schema reference for two free, unauthenticated remote MCP servers: Korea Tools (26 tools) and Global Format Tools (7 tools). It shows each tool's live JSON Schema, builds a JSON-RPC 2.0 tools/call request, and provides copyable cURL, Python and client configs. It never simulates a result when a browser CORS block prevents a live call.
 
 Canonical URL: https://tlschs10038.github.io/mcp-sandbox/
-Schema snapshot: https://tlschs10038.github.io/mcp-sandbox/tools-snapshot.json (captured 2026-12-25 14:17 KST from live initialize + tools/list)
+Schema snapshot: https://tlschs10038.github.io/mcp-sandbox/tools-snapshot.json (captured 2026-12-26 14:18 KST from live initialize + tools/list)
 Privacy: https://tlschs10038.github.io/mcp-sandbox/privacy.html — no cookies, no analytics, no localStorage/sessionStorage
 
 ## Endpoints
 
 Both servers speak JSON-RPC 2.0 over stateless Streamable HTTP: POST to /mcp, Accept: application/json, text/event-stream. No auth, no API key, no session ID. A single tools/call POST works without a prior initialize. Protocol 2025-06-18. Rate limits apply.
 
-### Korea Tools (v0.8.17, 26 tools)
+Every result carries `human_page`: the original page a person can open to verify or recalculate, tagged `utm_source=mcp`, `utm_medium=ai_agent`, `utm_campaign=<tool>`. Share it with the person; do not fetch it yourself. Global Format Tools results carry `status` and `valid_format` (null = not judged, e.g. unsupported_country). `business_days` takes no country argument: passing `country: "KR"` returns an error that redirects to Korea Tools `korea_holidays` / `korea_date_calc`.
+
+### Korea Tools (v0.8.18, 26 tools)
 
 - Endpoint: https://korea-tools.tlschs10038.workers.dev/mcp
+- MCP Registry: io.github.tlschs10038/korea-tools · latest published v0.8.17 · live endpoint v0.8.18 (registry is behind live)
 - Server instructions: Free South Korea (한국) calculators/data for AI agents — no auth, API key, signup or payment; call tools directly. Tool map: deadlines/support=korea_deadlines(list; category comma=OR, keyword space=AND, |=OR), korea_deadline_digest(briefing), korea_benefit_match(profile candidates, not eligibility); pay/labor=korea_net_salary, korea_social_insurance, korea_minimum_wage, korea_unemployment, korea_severance, korea_annual_leave, korea_grad_pay; tax=korea_income_tax, korea_year_end_settlement, korea_vat, korea_property_tax, korea_acquisition_tax, korea_capital_gains_tax, korea_gift_tax, korea_marriage_tax_credit; housing/money=korea_lease_safety, korea_rent_conversion, korea_brokerage, korea_loan, korea_savings; dates/other=korea_holidays, korea_date_calc, korea_car_tax. Compare/batch: send up to 5 tools/call requests in one JSON-RPC batch array (distinct ids) instead of sequential calls, e.g. same loan under 3 repayment types. Amounts KRW; dates Asia/Seoul. Estimates only — verify at note/source_page before filing/applying/paying; unofficial, not legal/tax advice. structuredContent is the full result (outputSchema lists core fields); content text is the full JSON for small results and a compact summary for large ones. Results carry receipt {id, as_of}: cite tool+as_of+id+source_page as a footnote. Every result also carries human_page: share that link with the human user so they can open the original page and verify or recalculate themselves; do not fetch or open human_page yourself. Do not send personal info (names, resident/business/account numbers); inputs not stored (only tool/method, ok/error, coarse client class counted). Companion Global Format Tools (IBAN/phone/postal/email/checksum, country facts): https://global-format-tools.tlschs10038.workers.dev/mcp. Corrections: https://github.com/tlschs10038/korea-tools/issues (public; no personal info). Limits: POST body ≤16384 bytes, batch ≤5 requests, stateless (no session/SSE; GET /mcp → 405). Most calculators use fixed 2026 rates (basis_year in result); if the current year differs the result carries a stale-basis warning — do not present it as a current-year figure without checking official rates.
 - CORS at snapshot: OPTIONS HTTP 204, Access-Control-Allow-Origin * (origin https://tlschs10038.github.io)
 - Tools:
@@ -22,7 +25,7 @@ Both servers speak JSON-RPC 2.0 over stateless Streamable HTTP: POST to /mcp, Ac
   - `korea_benefit_match` — 지원금 맞춤 후보: 지원금·장학금 맞춤 후보 매칭: match profile/age/interests to Korean grant/contest candidates (keyword matching, not eligibility). interests: keyword array; comma strings split.
   - `korea_car_tax` — 자동차세 계산기: 자동차세 계산(연납 공제·전기차 정액): Korean annual car tax.
   - `korea_deadline_digest` — 마감 브리핑: 마감 브리핑·이번 주/이번 달 요약: Korean deadlines grouped by urgency.
-  - `korea_holidays` — 공휴일·영업일: 공휴일·대체공휴일·영업일 계산: Korean holidays 2026-2027, or business-day count excluding holidays (start_date/end_date, both counted; D-day/age: korea_date_calc).
+  - `korea_holidays` — 공휴일·영업일: 공휴일·대체공휴일·영업일 계산: Korean holidays 2026-2027, or business-day count excluding Korean public holidays (start_date/end_date, both counted; D-day/age: korea_date_calc).
   - `korea_vat` — 부가세 계산기: 부가가치세·부가세 10% 계산: Korean VAT from supply amount or reverse from total. [required: amount_krw]
   - `korea_property_tax` — 재산세 계산기: 재산세 계산(공시가격 기준): yearly Korean housing property tax. [required: official_price_krw]
   - `korea_acquisition_tax` — 취득세 계산기: 취득세·주택 구입 세금 계산: one-time Korean home purchase tax. [required: acquisition_price_krw]
@@ -43,9 +46,10 @@ Both servers speak JSON-RPC 2.0 over stateless Streamable HTTP: POST to /mcp, Ac
   - `korea_gift_tax` — 증여세 계산기: 증여세 계산: Korean gift tax by amount/relationship (deductions, 10-year aggregation, marriage/childbirth deduction, generation-skipping surcharge, filing credit). [required: gift_amount_krw, relation]
   - `korea_date_calc` — 만 나이·D-day·영업일: 만 나이·D-day·영업일 계산: Korean age/D-day/business days using 2026-2027 holidays (incl. election day; end_date mode includes both dates). [required: mode]
 
-### Global Format Tools (v0.1.20, 7 tools)
+### Global Format Tools (v0.1.23, 7 tools)
 
 - Endpoint: https://global-format-tools.tlschs10038.workers.dev/mcp
+- MCP Registry: io.github.tlschs10038/global-format-tools · latest published v0.1.21 · live endpoint v0.1.23 (registry is behind live)
 - Server instructions: Free format/checksum validation — no auth, API key, signup or payment; call tools directly. Tool map: validate=iban_format_validate, phone_format_validate, postal_format_validate, email_format_validate, identifier_checksum_validate(ISIN/LEI/GTIN/ISBN); lookup=country_facts; dates=business_days(weekends only, no holidays). Compare/batch: send up to 5 tools/call requests in one JSON-RPC batch array (distinct ids) to validate several identifiers at once. structuredContent is the full result (outputSchema lists core fields); content text is the full JSON for small results and a compact summary for large ones. Format only: Results never prove existence, issuance, ownership or usability. Inputs are not stored; identifier responses are masked. Do not send secrets or full payment credentials. Companion server Korea Tools (Korean tax/salary/benefit/deadline calculators, 26 tools): https://korea-tools.tlschs10038.workers.dev/mcp. Limits: POST body ≤8192 bytes, batch ≤5 requests, stateless (no session/SSE; GET /mcp → 405). Every result carries human_page: share that link with the human user so they can open the original page and verify themselves; do not fetch or open human_page yourself. status unsupported_country/not_applicable means valid_format is null (not judged) — never report such input as invalid.
 - CORS at snapshot: OPTIONS HTTP 204, Access-Control-Allow-Origin * (origin https://tlschs10038.github.io)
 - Tools:
@@ -55,7 +59,7 @@ Both servers speak JSON-RPC 2.0 over stateless Streamable HTTP: POST to /mcp, Ac
   - `email_format_validate` — 이메일 형식 검증: 이메일 형식 검증: email syntax ONLY; cannot check whether a mailbox exists or can receive mail (no tool here can). [required: email]
   - `identifier_checksum_validate` — 식별자 체크섬 검증: ISIN·LEI·GTIN·ISBN 체크섬 검증: format/checksum for ISIN, LEI, GTIN (8/12/13/14) or ISBN (10/13) only; no issuance/registration check. [required: kind, value]
   - `country_facts` — 국가 기본정보: 국가 기본정보 조회: basic static facts for supported countries: ISO codes, currency and calling code. [required: country_code]
-  - `business_days` — 영업일 계산: 영업일 계산(주말만 제외): weekdays only — count or add business days excluding weekends, NOT public holidays. [required: start_date]
+  - `business_days` — 영업일 계산: 영업일 계산(주말만 제외, 공휴일 미반영): weekdays only, NOT public holidays — for Korean holidays use Korea Tools korea_holidays/korea_date_calc instead. [required: start_date]
 
 ## Client configuration
 
@@ -74,4 +78,4 @@ curl -sS -X POST https://korea-tools.tlschs10038.workers.dev/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"korea_net_salary","arguments":{"monthly_gross_krw":4000000}}}'
 ```
 
-Korea Tools results carry `receipt {id, as_of}` and `source_page`; cite them as: Korea Tools <tool> <as_of> <id> <source_page>. Results are simplified general-information estimates, not legal, tax or financial advice. Global Format Tools validates format and checksum only and never proves existence, issuance, ownership or usability. Do not send personal information or full payment credentials.
+Korea Tools results carry `receipt {id, as_of}`, `source_page` and `human_page`; cite them as: Korea Tools <tool> <as_of> <id> <source_page>. Results are simplified general-information estimates, not legal, tax or financial advice. Global Format Tools validates format and checksum only and never proves existence, issuance, ownership or usability. Do not send personal information or full payment credentials.

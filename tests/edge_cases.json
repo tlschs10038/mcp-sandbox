@@ -1,0 +1,242 @@
+{
+  "captured_for": "Korea Tools v0.8.18 / Global Format Tools v0.1.23",
+  "note": "Behavior checks that are not preset samples: country_code resolution (+82 -> KR, shared +1/+7 and malformed -> unsupported_country with valid_format null), the business_days country:KR redirect message, human_page UTM handoff on successes and errors, and not_applicable. Run by tests/validate_snapshot.py (section 5).",
+  "cases": [
+    {
+      "id": "gf-business-days-country-kr",
+      "server": "global-format-tools",
+      "tool": "business_days",
+      "arguments": {"start_date": "2026-12-21", "end_date": "2026-12-31", "country": "KR"},
+      "expect": {
+        "isError": true,
+        "error_code": "unknown_argument",
+        "message_contains": ["korea_holidays", "korea_date_calc"],
+        "human_page_utm_campaign": "business_days"
+      }
+    },
+    {
+      "id": "gf-postal-plus82-kr",
+      "server": "global-format-tools",
+      "tool": "postal_format_validate",
+      "arguments": {"country_code": "+82", "postal_code": "04524"},
+      "expect": {
+        "status": "valid_format",
+        "valid_format": true,
+        "country_code": "KR",
+        "human_page_utm_campaign": "postal_format_validate"
+      }
+    },
+    {
+      "id": "gf-postal-plus1-unsupported",
+      "server": "global-format-tools",
+      "tool": "postal_format_validate",
+      "arguments": {"country_code": "+1", "postal_code": "94105"},
+      "expect": {
+        "status": "unsupported_country",
+        "valid_format": null,
+        "country_code": "+1",
+        "human_page_utm_campaign": "postal_format_validate"
+      }
+    },
+    {
+      "id": "gf-postal-plus7-unsupported",
+      "server": "global-format-tools",
+      "tool": "postal_format_validate",
+      "arguments": {"country_code": "+7", "postal_code": "101000"},
+      "expect": {
+        "status": "unsupported_country",
+        "valid_format": null,
+        "country_code": "+7",
+        "human_page_utm_campaign": "postal_format_validate"
+      }
+    },
+    {
+      "id": "gf-postal-malformed-12345",
+      "server": "global-format-tools",
+      "tool": "postal_format_validate",
+      "arguments": {"country_code": "12345", "postal_code": "04524"},
+      "expect": {
+        "status": "unsupported_country",
+        "valid_format": null,
+        "country_code": "12345",
+        "human_page_utm_campaign": "postal_format_validate"
+      }
+    },
+    {
+      "id": "gf-postal-uk-alias-gb",
+      "server": "global-format-tools",
+      "tool": "postal_format_validate",
+      "arguments": {"country_code": "UK", "postal_code": "SW1A 1AA"},
+      "expect": {
+        "status": "valid_format",
+        "valid_format": true,
+        "country_code": "GB",
+        "human_page_utm_campaign": "postal_format_validate"
+      }
+    },
+    {
+      "id": "gf-postal-not-applicable-ae",
+      "server": "global-format-tools",
+      "tool": "postal_format_validate",
+      "arguments": {"country_code": "AE", "postal_code": "00000"},
+      "expect": {
+        "status": "not_applicable",
+        "valid_format": null,
+        "human_page_utm_campaign": "postal_format_validate"
+      }
+    },
+    {
+      "id": "gf-country-plus82-kr",
+      "server": "global-format-tools",
+      "tool": "country_facts",
+      "arguments": {"country_code": "+82"},
+      "expect": {
+        "status": "ok",
+        "country_code": "KR",
+        "calling_code": "+82",
+        "name": "South Korea",
+        "human_page_utm_campaign": "country_facts"
+      }
+    },
+    {
+      "id": "gf-country-plus1-unsupported",
+      "server": "global-format-tools",
+      "tool": "country_facts",
+      "arguments": {"country_code": "+1"},
+      "expect": {
+        "status": "unsupported_country",
+        "valid_format": null,
+        "human_page_utm_campaign": "country_facts"
+      }
+    },
+    {
+      "id": "gf-phone-plus82-kr",
+      "server": "global-format-tools",
+      "tool": "phone_format_validate",
+      "arguments": {"phone": "+821000000000"},
+      "expect": {
+        "status": "valid_format",
+        "valid_format": true,
+        "calling_code": "+82",
+        "calling_code_region_contains": "South Korea",
+        "human_page_utm_campaign": "phone_format_validate"
+      }
+    },
+    {
+      "id": "gf-phone-plus1-shared",
+      "server": "global-format-tools",
+      "tool": "phone_format_validate",
+      "arguments": {"phone": "+15550100123"},
+      "expect": {
+        "status": "valid_format",
+        "valid_format": true,
+        "calling_code": "+1",
+        "calling_code_region_contains": "shared",
+        "human_page_utm_campaign": "phone_format_validate"
+      }
+    },
+    {
+      "id": "gf-phone-local-number-hint",
+      "server": "global-format-tools",
+      "tool": "phone_format_validate",
+      "arguments": {"phone": "010-1234-5678"},
+      "expect": {
+        "status": "invalid_format",
+        "valid_format": false,
+        "hint_contains": "E.164",
+        "human_page_utm_campaign": "phone_format_validate"
+      }
+    },
+    {
+      "id": "gf-business-days-weekends-only",
+      "server": "global-format-tools",
+      "tool": "business_days",
+      "arguments": {"start_date": "2026-12-21", "end_date": "2026-12-31"},
+      "expect": {
+        "status": "ok",
+        "business_days_inclusive": 9,
+        "excludes_contains": "weekends only",
+        "human_page_utm_campaign": "business_days"
+      }
+    },
+    {
+      "id": "gf-business-days-date-order-error",
+      "server": "global-format-tools",
+      "tool": "business_days",
+      "arguments": {"start_date": "2026-12-31", "end_date": "2026-12-21"},
+      "expect": {
+        "isError": true,
+        "error_code": "out_of_range",
+        "human_page_utm_campaign": "business_days"
+      }
+    },
+    {
+      "id": "gf-error-missing-argument",
+      "server": "global-format-tools",
+      "tool": "iban_format_validate",
+      "arguments": {},
+      "expect": {
+        "isError": true,
+        "error_code": "missing_argument",
+        "human_page_utm_campaign": "iban_format_validate"
+      }
+    },
+    {
+      "id": "gf-error-unknown-argument",
+      "server": "global-format-tools",
+      "tool": "email_format_validate",
+      "arguments": {"email": "name@example.com", "foo": "bar"},
+      "expect": {
+        "isError": true,
+        "error_code": "unknown_argument",
+        "human_page_utm_campaign": "email_format_validate"
+      }
+    },
+    {
+      "id": "gf-error-invalid-enum",
+      "server": "global-format-tools",
+      "tool": "identifier_checksum_validate",
+      "arguments": {"kind": "bogus", "value": "X"},
+      "expect": {
+        "isError": true,
+        "error_code": "invalid_enum",
+        "human_page_utm_campaign": "identifier_checksum_validate"
+      }
+    },
+    {
+      "id": "kt-korea-holidays-business-days",
+      "server": "korea-tools",
+      "tool": "korea_holidays",
+      "arguments": {"start_date": "2026-12-21", "end_date": "2026-12-31"},
+      "expect": {
+        "business_days": 8,
+        "skipped_holiday_days": 1,
+        "skipped_weekend_days": 2,
+        "human_page_utm_campaign": "korea_holidays"
+      }
+    },
+    {
+      "id": "kt-korea-date-calc-business-days",
+      "server": "korea-tools",
+      "tool": "korea_date_calc",
+      "arguments": {"mode": "business_days", "start_date": "2026-12-24", "add_days": 3},
+      "expect": {
+        "result_date": "2026-12-30",
+        "skipped_holiday_days": 1,
+        "human_page_utm_campaign": "korea_date_calc"
+      }
+    },
+    {
+      "id": "kt-error-missing-argument",
+      "server": "korea-tools",
+      "tool": "korea_net_salary",
+      "arguments": {},
+      "expect": {
+        "isError": true,
+        "error_code": "missing_argument",
+        "human_page_utm_campaign": null,
+        "note": "Korea Tools v0.8.18 error results carry no human_page (only success results do); Global Format Tools errors do."
+      }
+    }
+  ]
+}

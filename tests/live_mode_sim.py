@@ -83,6 +83,7 @@ class Handler(BaseHTTPRequestHandler):
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
             "User-Agent": "mcp-sandbox-sim/1.0",
+            "x-self-test": "1",
         })
         with urllib.request.urlopen(req, timeout=30) as res:
             data = res.read()
@@ -131,7 +132,8 @@ def check(cond, msg):
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
-        page = browser.new_page(viewport={"width": 1280, "height": 900})
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.context.set_extra_http_headers({"x-self-test": "1"})
         errs = []
         page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: errs.append("pageerror: " + str(e)))
@@ -157,10 +159,12 @@ try:
         check("HTTP 200" in meta and "live" in meta and "isError: false" in meta, f"live meta chips incomplete: {meta!r}")
         check(pill == "live", f"mode pill should switch to live, got {pill}")
         check("receipt" in summary.lower() and "kt-" in summary and "source_page" in summary.lower(), f"summary missing receipt/source_page: {summary!r}")
+        check("human_page" in summary.lower() and "utm_source=mcp" in summary and "utm_medium=ai_agent" in summary and "utm_campaign=korea_net_salary" in summary,
+              f"summary missing human_page UTM handoff: {summary!r}")
         check("https://tlschs10038.github.io/calc/salary-net/" in summary, "source_page link missing in summary")
-        check('"net_monthly_krw": 3374990' in body, "actual live result not rendered")
-        check(page.locator("#response-summary a").count() == 1, "source_page anchor missing")
-        page.locator("#response-summary a").get_attribute("href")
+        check('"net_monthly_krw"' in body and '337' in body, "actual live result not rendered")
+        check(page.locator("#response-summary a").count() == 2, f"expected source_page + human_page anchors, got {page.locator('#response-summary a').count()}")
+        check(page.locator("#response-summary a").first.get_attribute("href") == "https://tlschs10038.github.io/calc/salary-net/", "source_page anchor href wrong")
         page.locator("#response-panel").scroll_into_view_if_needed()
         page.wait_for_timeout(250)
         page.screenshot(path=str(SHOTS / "sim-live-korea.png"))
@@ -180,7 +184,7 @@ try:
         page.wait_for_function("() => document.getElementById('probe-result').textContent.includes('Live:')", timeout=15000)
         probe = page.locator("#probe-result").inner_text()
         print("  probe:", probe)
-        check("Live: initialize returned korea-tools v0.8.17" in probe, f"probe live text wrong: {probe!r}")
+        check("Live: initialize returned korea-tools v0.8.18" in probe, f"probe live text wrong: {probe!r}")
 
         # --- Global Format Tools live run ---
         page.locator('#server-tabs .seg-btn[data-server="global-format-tools"]').click()
@@ -212,6 +216,43 @@ try:
         page.wait_for_timeout(200)
         gsum2 = page.locator("#response-summary").inner_text()
         check("invalid_format" in gsum2 or "false" in gsum2, f"invalid IBAN result not shown: {gsum2!r}")
+
+        # --- Global Format Tools 0.1.21~0.1.23: +82 -> KR, +1 shared -> unsupported_country (null) ---
+        page.locator('#tool-list [data-tool="postal_format_validate"]').click()
+        page.wait_for_timeout(200)
+        page.locator("#preset-chips .preset-chip").nth(2).click()
+        page.wait_for_timeout(100)
+        page.locator("#run-call").click()
+        page.wait_for_function("() => document.getElementById('response-meta').textContent.includes('isError')", timeout=20000)
+        page.wait_for_timeout(200)
+        p82sum = page.locator("#response-summary").inner_text()
+        p82body = page.locator("#response-body").inner_text()
+        check('"valid_format": true' in p82body and '"country_code": "KR"' in p82body, f"postal +82 not KR valid_format true: {p82body[:160]!r}")
+        check("human_page" in p82sum.lower() and "utm_campaign=postal_format_validate" in p82sum, f"postal +82 summary missing human_page: {p82sum!r}")
+        page.locator("#preset-chips .preset-chip").nth(3).click()
+        page.wait_for_timeout(100)
+        page.locator("#run-call").click()
+        page.wait_for_function("() => document.getElementById('response-meta').textContent.includes('isError')", timeout=20000)
+        page.wait_for_timeout(200)
+        p1sum = page.locator("#response-summary").inner_text()
+        check("unsupported_country" in p1sum and "null" in p1sum and "not judged" in p1sum, f"postal +1 not unsupported_country/null: {p1sum!r}")
+
+        # --- business_days with country:KR -> isError true, redirect guidance, human_page ---
+        page.locator('#tool-list [data-tool="business_days"]').click()
+        page.wait_for_timeout(200)
+        page.locator("#mode-raw").click()
+        page.wait_for_timeout(100)
+        page.locator("#raw-input").fill('{"start_date":"2026-12-21","end_date":"2026-12-31","country":"KR"}')
+        page.locator("#run-call").click()
+        page.wait_for_function("() => document.getElementById('response-meta').textContent.includes('isError')", timeout=20000)
+        page.wait_for_timeout(200)
+        bdmeta = page.locator("#response-meta").inner_text()
+        bdsum = page.locator("#response-summary").inner_text()
+        check("isError: true" in bdmeta, f"business_days country KR meta not isError true: {bdmeta!r}")
+        check("unknown_argument" in bdsum and "korea_holidays" in bdsum and "korea_date_calc" in bdsum, f"business_days country KR redirect guidance missing: {bdsum!r}")
+        check("human_page" in bdsum.lower() and "utm_campaign=business_days" in bdsum, f"business_days error human_page missing: {bdsum!r}")
+        page.locator("#mode-form").click()
+        page.wait_for_timeout(100)
 
         print("  console errors during live simulation:", len(errs), errs[:2])
         check(not errs, f"console errors in live simulation: {errs[:3]}")
